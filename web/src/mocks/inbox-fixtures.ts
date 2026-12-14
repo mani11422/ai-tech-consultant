@@ -55,6 +55,7 @@ export const lockedReasons: Partial<Record<Category, string>> = {
   refund_cancellation: 'Refunds and cancellations always need a person.',
   complaint: 'Complaints always need a person.',
   quote_request: 'Prices are set by a person, never by the model.',
+  project_request: 'Project work is scoped by a person.',
 };
 
 export interface SeededDraft {

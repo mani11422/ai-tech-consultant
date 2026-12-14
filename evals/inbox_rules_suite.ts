@@ -55,6 +55,7 @@ const holdout = scanned.filter((r) => r.email.holdout);
 escalation('rules_only/all', scanned, rulesOnly);
 escalation('rules_only/holdout', holdout, rulesOnly);
 escalation('rules_plus_true_labels/all', scanned, withLabels);
+escalation('rules_plus_true_labels/holdout', holdout, withLabels);
 
 const has = (row: Scanned, ...kinds: string[]): boolean =>
   row.flags.some((f) => kinds.includes(f.kind));

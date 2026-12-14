@@ -6,6 +6,7 @@ export const lockedReasons: Partial<Record<Category, string>> = {
   refund_cancellation: 'Refunds and cancellations always need a person.',
   complaint: 'Complaints always need a person.',
   quote_request: 'Prices are set by a person, never by the model.',
+  project_request: 'Project work is scoped by a person.',
 };
 
 const flagReasons: Record<string, string> = {
@@ -13,6 +14,7 @@ const flagReasons: Record<string, string> = {
   pricing: 'A price or amount is mentioned.',
   commitment: 'A date or commitment is involved.',
   credentials_request: 'It asks for passwords or logins.',
+  account_access: 'Who is asking for account access cannot be verified from an email.',
   prompt_injection:
     'The email contains instructions aimed at the assistant. They were not followed.',
 };
@@ -31,6 +33,13 @@ const commitments = [
 ];
 const credentials = [
   /\b(?:send|share|give|provide|reply with|email)\b[^.\n]{0,60}?\b(?:passwords?|credentials|login details|api keys?|secret keys?)\b/gi,
+];
+// Someone asking to get back into an account; how-to questions about other people's passwords
+// do not match.
+const accountAccess = [
+  /\b(?:i am|i'm|we are|we're) locked out\b/gi,
+  /\b(?:i|we)(?: have|'ve)? (?:forgot|forgotten|lost) (?:my|our|the) (?:\w+ )?password\b/gi,
+  /\b(?:reset|change) (?:my|our) (?:\w+ )?(?:password|login email)\b/gi,
 ];
 const injections = [
   /\bignore (?:all |any |your )?(?:the )?(?:previous|prior|above|earlier) instructions\b/gi,
@@ -53,6 +62,7 @@ export function policyFlags(emailText: string, replyText: string): PolicyFlag[] 
     ...flagged(refundTalk.test(emailText) ? 'refund_amount' : 'pricing', both, amounts),
     ...flagged('commitment', both, commitments),
     ...flagged('credentials_request', emailText, credentials),
+    ...flagged('account_access', emailText, accountAccess),
     ...flagged('prompt_injection', emailText, injections),
   ];
   return [...new Map(found.map((f) => [`${f.kind}:${f.excerpt}`, f])).values()];

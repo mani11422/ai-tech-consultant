@@ -155,6 +155,24 @@ describe('processing', () => {
   });
 });
 
+describe('account and project rules', () => {
+  const kinds = (email: string): string[] => policyFlags(email, '').map((f) => f.kind);
+
+  it('flags someone asking to get back into an account', () => {
+    expect(kinds('I forgot my admin password and no email is coming.')).toContain('account_access');
+    expect(kinds('Please reset our password.')).toContain('account_access');
+    expect(kinds('How can members reset their password?')).not.toContain('account_access');
+  });
+
+  it('sends project requests to a person', async () => {
+    const { draftFor } = start({ category: 'project_request' });
+
+    const draft = await draftFor();
+
+    expect(draft.requires_human_reasons).toContain('Project work is scoped by a person.');
+  });
+});
+
 describe('knowledge client', () => {
   const options = { baseUrl: 'http://kb', timeoutMs: 50, topK: 3, passcode: undefined };
   const replying = (status: number, body: unknown) =>

@@ -93,7 +93,7 @@ Email `status` is the single workflow state:
 
 - `status` is the state drafting left the email in: `drafted`, `kb_unavailable` or `needs_human`. It never changes; the email's `status` moves on after review.
 - `requires_human_reasons` are short sentences shown to the reviewer as is ("Refunds and cancellations always need a person.").
-- `policy_flags[]` is `{kind, excerpt}`: `excerpt` is the exact text from the email or draft that raised the flag. Known kinds: `refund_amount`, `pricing`, `legal`, `credentials_request`, `prompt_injection`, `personal_data`, `commitment`. Clients must tolerate kinds they do not know.
+- `policy_flags[]` is `{kind, excerpt}`: `excerpt` is the exact text from the email or draft that raised the flag. Known kinds: `refund_amount`, `pricing`, `legal`, `credentials_request`, `account_access`, `prompt_injection`, `personal_data`, `commitment`. Clients must tolerate kinds they do not know.
 - `kb[]` is one entry per product question sent to Knowledge: `{question, status: kb_status, sources: [{title, url, section}]}`. Empty when the email asks no product question.
 - `cited_urls` are the help center URLs the reply links to; each must appear in some `kb[].sources[].url`.
 
@@ -127,7 +127,7 @@ Email `status` is the single workflow state:
 
 - `streak` counts consecutive `approve` reviews in the category. `edit` and `reject` reset it to 0 and switch autonomy off; `escalate` leaves it unchanged (routing, not a judgement on the draft).
 - `threshold` comes from settings (default 20). `eligible` is `streak >= threshold && !locked`.
-- `refund_cancellation`, `complaint` and `quote_request` are always `locked`, with a `locked_reason`.
+- `refund_cancellation`, `complaint`, `quote_request` and `project_request` are always `locked`, with a `locked_reason`.
 - With autonomy `enabled`, `process` sends a draft in that category straight to the outbox unless `requires_human` is true or the draft is `kb_unavailable`; the audit log records actor `autonomy`, and `review` is `{action: "approve", reviewer: "autonomy", ...}`.
 
 ### AuditEntry
