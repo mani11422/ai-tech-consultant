@@ -41,10 +41,11 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 
 ## P3 Meeting to Scope
 
-- [ ] Transcript intake; requirements extraction
-- [ ] Feasibility (via Knowledge), scope, estimates, proposal
-- [ ] Approval gates per stage; approved baseline
-- [ ] Follow-up transcripts diffed against the baseline; `BaselineNotApproved` when there is none
+- [x] Transcript intake; requirements extraction
+- [x] Feasibility (via Knowledge), scope, estimates, proposal
+- [x] Approved baseline; approval gate on each version
+- [ ] Separate approval gates per pipeline stage (only the finished version is gated today)
+- [x] Follow-up transcripts diffed against the baseline; `BaselineNotApproved` when there is none
 
 ## PW Web app
 
@@ -77,3 +78,4 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 - [ ] `scripts/deploy.py`: assemble the Space bundle and push
 - [ ] `npm run smoke` against the Space URL
 - [ ] Knowledge runtime paths in the image: copy the snapshot to `/tmp/data/knowledge`, set the index, escalations and model cache paths and `KNOWLEDGE_TRUSTED_PROXY_HOPS`, bake the embedding model in
+- [ ] Scoping in the image: ship the seed transcripts and set `SCOPING_TRANSCRIPTS_DIR`

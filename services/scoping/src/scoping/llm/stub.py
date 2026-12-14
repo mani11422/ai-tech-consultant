@@ -1,5 +1,6 @@
 from typing import Any
 
+from scoping.llm import stub_scoping
 from scoping.llm.provider import JsonSchema, ProviderRequest, ProviderResponse
 
 STUB_MARK = "[stub]"
@@ -11,6 +12,10 @@ class StubProvider:
     name = "stub"
 
     async def call(self, request: ProviderRequest) -> ProviderResponse:
+        builder = stub_scoping.BUILDERS.get(request.prompt_ref.rsplit(".v", 1)[0])
+        if builder is not None and request.content:
+            value = builder(request.content[0]["text"])
+            return ProviderResponse(tool_input=value, stop_reason="tool_use")
         schema = request.tool.input_schema
         value = _generate(schema, schema.get("$defs", {}), path=request.prompt_ref)
         return ProviderResponse(tool_input=value, stop_reason="tool_use")

@@ -33,6 +33,26 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 60.0
 
     knowledge_url: str = "http://localhost:8001"
+    # Knowledge rate-limits queries per address, so a long requirement list has to wait its turn.
+    knowledge_timeout_seconds: float = 90.0
+    knowledge_rate_limit_wait_seconds: float = 15.0
+    knowledge_max_attempts: int = 8
+
+    transcripts_dir: Path = Path("transcripts")
+    chunk_tokens: int = 1500
+    chunk_overlap_tokens: int = 150
+    quote_match_threshold: float = 0.85
+    duplicate_threshold: float = 0.8
+    max_requirements: int = 40
+    extract_max_tokens: int = 4000
+    scope_max_tokens: int = 4000
+    estimate_max_tokens: int = 4000
+    match_max_tokens: int = 4000
+    feasibility_max_tokens: int = 400
+    transcript_max_chars: int = 80_000
+    risk_buffer_pct: float = 15.0
+    # Placeholder rate; set SCOPING_HOURLY_RATE_INR to the agency's real rate.
+    hourly_rate_inr: int = 1500
     data_dir: Path = Path("../../data/scoping")
     prompts_dir: Path = Path("../../prompts/scoping")
     pricing_path: Path = Path("../../config/pricing.json")

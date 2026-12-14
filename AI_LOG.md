@@ -67,3 +67,11 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Found in the live check and fixed: the stub provider could not generate nullable fields, so `process` failed; the tests had used a scripted provider only. Also Knowledge expert answers have an empty source `url`, which the client would have rejected.
 - Checked: `npm run lint` and tests in `services/inbox` (37 passing); `npm run dev:inbox` on the stub with the web app on real data (list and detail on screen); the web client's schemas against the live service for list, detail, process, review, autonomy and audit.
 - Not checked: the anthropic provider (no key); a live Knowledge call (it was not running); the Docker image.
+
+## 2026-12-14 P3 meeting to scope
+
+- Human decided: the pipeline stages and the API shape; 1,500-token chunks with overlap; quotes verified in code; feasibility through Knowledge over HTTP; totals and a 15% buffer computed in code; FAST model for follow-up matching; approval gates sending and follow-ups.
+- Assistant chose: the proposal is assembled in code from the structured scope, so it cannot promise or price anything outside it; requirements needing clarification are removed from deliverables and listed as open questions; each extraction chunk sees earlier requirements and can mark a revision; a failed Knowledge call marks the remaining requirements unchecked; an extra transcript endpoint so the UI can submit seeded meetings; the stub builds marked output from the request.
+- Placeholder, not a real price: INR 1,500 per hour.
+- Checked: 26 scoping tests; live stub run of both services on meetings A and C (10 then 14 requirements, all quotes verified, 409 before approval).
+- Not checked: any real model output (extraction quality, matching, estimates against `scope_reference.json`); the web UI against this service.

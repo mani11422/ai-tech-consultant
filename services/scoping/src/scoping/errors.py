@@ -24,3 +24,31 @@ class UnpricedModel(ScopingError):
 
 class PromptNotFound(ScopingError):
     pass
+
+
+class BaselineNotApproved(ScopingError):
+    pass
+
+
+class NotFound(ScopingError):
+    pass
+
+
+class VersionAlreadyApproved(ScopingError):
+    pass
+
+
+class PasscodeRequired(ScopingError):
+    pass
+
+
+class RateLimited(ScopingError):
+    pass
+
+
+class KnowledgeUnavailable(ScopingError):
+    pass
+
+
+class TranscriptTooLong(ScopingError):
+    pass

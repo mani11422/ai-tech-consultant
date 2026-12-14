@@ -2,13 +2,19 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from scoping.errors import (
+    BaselineNotApproved,
     InvalidModelOutput,
     LLMUnavailable,
     ModelRefused,
+    NotFound,
+    PasscodeRequired,
     PromptNotFound,
+    RateLimited,
     ScopingError,
     SpendCapReached,
+    TranscriptTooLong,
     UnpricedModel,
+    VersionAlreadyApproved,
 )
 
 STATUS_BY_ERROR: dict[type[ScopingError], int] = {
@@ -18,6 +24,12 @@ STATUS_BY_ERROR: dict[type[ScopingError], int] = {
     SpendCapReached: 429,
     UnpricedModel: 500,
     PromptNotFound: 500,
+    BaselineNotApproved: 409,
+    VersionAlreadyApproved: 409,
+    NotFound: 404,
+    PasscodeRequired: 401,
+    RateLimited: 429,
+    TranscriptTooLong: 422,
 }
 
 
