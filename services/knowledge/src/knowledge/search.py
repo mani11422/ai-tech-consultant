@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("query")
     parser.add_argument(
-        "--mode", choices=[m.value for m in SearchMode], default=SearchMode.HYBRID.value
+        "--mode", choices=[m.value for m in SearchMode], default=settings.search_default_mode
     )
     parser.add_argument("--k", type=int, default=settings.search_default_k)
     args = parser.parse_args(argv)

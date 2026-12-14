@@ -63,6 +63,10 @@ class Settings(BaseSettings):
     embedding_query_prefix: str = "Represent this sentence for searching relevant passages: "
     retrieval_candidates: int = 20
     rrf_k: int = 60
+    # Vector search was clearly better on customer phrasing; keyword still lifts exact UI terms.
+    rrf_weight_vector: float = 2.0
+    rrf_weight_keyword: float = 1.0
+    search_default_mode: Literal["vector", "keyword", "hybrid"] = "hybrid"
     search_default_k: int = 5
 
     max_image_descriptions: int = 100

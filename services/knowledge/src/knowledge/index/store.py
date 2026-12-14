@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS image_urls (
 _STOPWORD_TEXT = (
     "a an and are as at be but by can do does for from how i if in is it me my of on "
     "or our so that the their there this to was we what when where which who why "
-    "will with you your"
+    "will with you your only more can get want need please pls hi hello thanks"
 )
 STOPWORDS = frozenset(_STOPWORD_TEXT.split())
 
@@ -191,7 +191,8 @@ class IndexStore:
         return [row[0] for row in rows], matrix
 
     def keyword_search(self, query: str, limit: int) -> list[tuple[str, float]]:
-        terms = [t for t in re.findall(r"\w+", query.lower()) if t not in STOPWORDS]
+        # Letters only: numbers in questions ("10 per page") match numbered steps everywhere.
+        terms = [t for t in re.findall(r"[^\W\d_]+", query.lower()) if t not in STOPWORDS]
         if not terms:
             return []
         match = " OR ".join(f'"{term}"' for term in dict.fromkeys(terms))

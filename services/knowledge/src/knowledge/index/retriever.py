@@ -28,6 +28,10 @@ class Retriever:
         self._embedder = embedder
         self._candidates = settings.retrieval_candidates
         self._rrf_k = settings.rrf_k
+        self._weights = {
+            "vector": settings.rrf_weight_vector,
+            "keyword": settings.rrf_weight_keyword,
+        }
         self._revision = -1
         self._ids: list[str] = []
         self._matrix: Vectors = np.zeros((0, 0), dtype=np.float32)
@@ -46,6 +50,7 @@ class Retriever:
                     "keyword": [cid for _, (cid, _) in self._keyword(query)],
                 },
                 self._rrf_k,
+                self._weights,
             )
             ranked = [(f.item, f.score, f.ranks) for f in fused]
 

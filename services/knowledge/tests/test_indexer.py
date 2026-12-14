@@ -104,3 +104,10 @@ def test_search_modes_report_which_retriever_found_each_hit(
     assert set(vector[0].found_by) == {"vector"}
     assert hybrid[0].chunk.article_id == "101"
     assert set(hybrid[0].found_by) == {"vector", "keyword"}
+
+
+def test_keyword_queries_ignore_numbers(tmp_path: Path, ingest: IngestFixture) -> None:
+    indexer, store = make_indexer(index_settings(tmp_path), FakeEmbedder())
+    indexer.run()
+
+    assert store.keyword_search("10 20 5", 10) == []
