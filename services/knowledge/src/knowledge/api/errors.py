@@ -2,11 +2,16 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from knowledge.errors import (
+    EscalationAlreadyResolved,
+    EscalationNotFound,
     InvalidModelOutput,
     KnowledgeError,
     LLMUnavailable,
     ModelRefused,
+    PasscodeRequired,
     PromptNotFound,
+    QuestionTooLong,
+    RateLimited,
     SpendCapReached,
     UnpricedModel,
 )
@@ -18,6 +23,11 @@ STATUS_BY_ERROR: dict[type[KnowledgeError], int] = {
     SpendCapReached: 429,
     UnpricedModel: 500,
     PromptNotFound: 500,
+    PasscodeRequired: 401,
+    RateLimited: 429,
+    EscalationNotFound: 404,
+    EscalationAlreadyResolved: 409,
+    QuestionTooLong: 422,
 }
 
 

@@ -20,6 +20,8 @@ class SearchHit:
     chunk: StoredChunk
     score: float
     found_by: dict[str, int]
+    # Cosine similarity to the query, whatever the mode; the only score comparable across queries.
+    similarity: float
 
 
 class Retriever:
@@ -34,19 +36,27 @@ class Retriever:
         }
         self._revision = -1
         self._ids: list[str] = []
+        self._rows: dict[str, int] = {}
         self._matrix: Vectors = np.zeros((0, 0), dtype=np.float32)
 
-    def search(self, query: str, mode: SearchMode, k: int) -> list[SearchHit]:
+    def embed_query(self, query: str) -> Vectors:
+        return self._embedder.embed_query(query)
+
+    def search(
+        self, query: str, mode: SearchMode, k: int, query_vector: Vectors | None = None
+    ) -> list[SearchHit]:
+        self._refresh()
+        vector = self.embed_query(query) if query_vector is None else query_vector
+        similarities = self._matrix @ vector if self._ids else np.zeros(0, dtype=np.float32)
+
         if mode is SearchMode.VECTOR:
-            ranked = [(cid, score, {"vector": rank}) for rank, (cid, score) in self._vector(query)]
+            ranked = [(cid, s, {"vector": rank}) for rank, (cid, s) in self._vector(similarities)]
         elif mode is SearchMode.KEYWORD:
-            ranked = [
-                (cid, score, {"keyword": rank}) for rank, (cid, score) in self._keyword(query)
-            ]
+            ranked = [(cid, s, {"keyword": rank}) for rank, (cid, s) in self._keyword(query)]
         else:
             fused = fuse(
                 {
-                    "vector": [cid for _, (cid, _) in self._vector(query)],
+                    "vector": [cid for _, (cid, _) in self._vector(similarities)],
                     "keyword": [cid for _, (cid, _) in self._keyword(query)],
                 },
                 self._rrf_k,
@@ -57,20 +67,23 @@ class Retriever:
         top = ranked[:k]
         chunks = self._store.chunks([cid for cid, _, _ in top])
         return [
-            SearchHit(chunk=chunks[cid], score=score, found_by=found_by)
+            SearchHit(
+                chunk=chunks[cid],
+                score=score,
+                found_by=found_by,
+                similarity=float(similarities[self._rows[cid]]) if cid in self._rows else 0.0,
+            )
             for cid, score, found_by in top
             if cid in chunks
         ]
 
-    def _vector(self, query: str) -> list[tuple[int, tuple[str, float]]]:
-        self._refresh()
+    def _vector(self, similarities: Vectors) -> list[tuple[int, tuple[str, float]]]:
         if not self._ids:
             return []
-        scores = self._matrix @ self._embedder.embed_query(query)
         count = min(self._candidates, len(self._ids))
-        best = np.argpartition(-scores, count - 1)[:count]
-        best = best[np.argsort(-scores[best])]
-        return list(enumerate(((self._ids[i], float(scores[i])) for i in best), start=1))
+        best = np.argpartition(-similarities, count - 1)[:count]
+        best = best[np.argsort(-similarities[best])]
+        return list(enumerate(((self._ids[i], float(similarities[i])) for i in best), start=1))
 
     def _keyword(self, query: str) -> list[tuple[int, tuple[str, float]]]:
         return list(enumerate(self._store.keyword_search(query, self._candidates), start=1))
@@ -80,4 +93,5 @@ class Retriever:
         revision = self._store.revision()
         if revision != self._revision:
             self._ids, self._matrix = self._store.vectors()
+            self._rows = {cid: row for row, cid in enumerate(self._ids)}
             self._revision = revision

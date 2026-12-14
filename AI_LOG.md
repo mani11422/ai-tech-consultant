@@ -52,3 +52,10 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Checked: 72 knowledge tests (21 new); full index of the finished crawl, 1,560 articles into 5,054 chunks in 1,037 s on CPU; a second run indexed nothing in 0.3 s; `describe-images` on the stub reported 6,295 candidate images and 100 pending, wrote nothing; 5 email queries in all three modes.
 - Seen in those 5 queries, not yet measured: vector search put a relevant article first for all 5; keyword search was often thrown off by numbers ("10", "5") matching numbered steps and by long API reference pages, and in 3 of 5 queries it pulled hybrid below vector. To be decided with retrieval evals, not by tuning on 5 queries.
 - Not checked: real image descriptions (no API key); the fixed strategy on real data.
+
+## 2026-12-14 P1C answer and escalate
+
+- Human decided: the endpoints and web contract; threshold then MAIN model; citation ids mapped by code, the model never writes URLs; resolve indexes only general answers; passcode, per-IP limit, stub answer, snapshot command, daily refresh. Also weighted RRF (vector 2, keyword 1) and no digits in keyword queries.
+- Assistant chose: the threshold applies to cosine similarity (RRF scores are not comparable across questions); 0.70 after measuring 8 on-topic questions (0.71 to 0.78) and 7 off-topic ones (0.52 to 0.72); an answer citing nothing escalates; expert answers are searched as extra evidence with an empty URL; endpoints are async so shared SQLite connections stay on one thread.
+- Checked: knowledge tests, and a live stub server: an answered query, an escalated one, the escalation list, refresh scheduler start, snapshot copy (32.8 MB).
+- Not checked: real model answers (no API key); the web app against this server; the daily job actually firing; the Docker image.

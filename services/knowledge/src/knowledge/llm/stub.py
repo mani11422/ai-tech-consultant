@@ -4,6 +4,15 @@ from knowledge.llm.provider import JsonSchema, ProviderRequest, ProviderResponse
 
 STUB_MARK = "[stub]"
 
+# Prompts whose generic output would be useless downstream get a fixed, still-marked answer.
+CANNED: dict[str, dict[str, Any]] = {
+    "answer": {
+        "answer": f"{STUB_MARK} This placeholder answer cites the best evidence block [1].",
+        "cited_ids": [1],
+        "insufficient": False,
+    },
+}
+
 
 class StubProvider:
     """Deterministic, schema-valid output so everything runs without an API key."""
@@ -11,6 +20,9 @@ class StubProvider:
     name = "stub"
 
     async def call(self, request: ProviderRequest) -> ProviderResponse:
+        name = request.prompt_ref.rsplit(".v", 1)[0]
+        if name in CANNED:
+            return ProviderResponse(tool_input=CANNED[name], stop_reason="tool_use")
         schema = request.tool.input_schema
         value = _generate(schema, schema.get("$defs", {}), path=request.prompt_ref)
         return ProviderResponse(tool_input=value, stop_reason="tool_use")

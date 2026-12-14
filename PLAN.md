@@ -23,13 +23,14 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 - [x] SQLite FTS5 keyword index and vectors in SQLite searched with numpy (see DESIGN.md)
 - [x] Hybrid retrieval with reciprocal rank fusion (`rrf.py`)
 - [x] CLIs: `npm run index`, `npm run search`, `npm run describe-images`
-- [ ] Snapshot build command that writes `deploy/data/knowledge`
+- [x] Snapshot build command that writes `deploy/data/knowledge`
 
 ## P1C Knowledge: answer and escalate
 
-- [ ] Answer endpoint with citations to source URLs and screenshots
-- [ ] Confidence and refusal rules; escalation records with reason
+- [x] Answer endpoint with citations to source URLs and screenshots
+- [x] Confidence and refusal rules; escalation records with reason
 - [ ] Retrieval and answer eval sets, first measured results in EVALS.md
+- [x] Daily incremental refresh job (off by default) and `python -m knowledge.snapshot`
 
 ## P2 Inbox Agent
 
@@ -75,3 +76,4 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 - [ ] Seeds for runtime data
 - [ ] `scripts/deploy.py`: assemble the Space bundle and push
 - [ ] `npm run smoke` against the Space URL
+- [ ] Knowledge runtime paths in the image: copy the snapshot to `/tmp/data/knowledge`, set the index, escalations and model cache paths and `KNOWLEDGE_TRUSTED_PROXY_HOPS`, bake the embedding model in

@@ -28,6 +28,7 @@
     "ingest": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.ingest",
     "index": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.index",
     "describe-images": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.index.describe_images",
+    "snapshot": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.snapshot",
     "search": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.search",
     "docker:up": "docker compose up --build"
   },

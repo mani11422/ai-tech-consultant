@@ -36,3 +36,23 @@ class SourceUnavailable(KnowledgeError):
 
 class ImageFetchFailed(KnowledgeError):
     pass
+
+
+class PasscodeRequired(KnowledgeError):
+    pass
+
+
+class RateLimited(KnowledgeError):
+    pass
+
+
+class EscalationNotFound(KnowledgeError):
+    pass
+
+
+class EscalationAlreadyResolved(KnowledgeError):
+    pass
+
+
+class QuestionTooLong(KnowledgeError):
+    pass

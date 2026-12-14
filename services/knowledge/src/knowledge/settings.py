@@ -73,7 +73,21 @@ class Settings(BaseSettings):
     image_max_bytes: int = 5_000_000
     image_description_max_tokens: int = 1024
     data_dir: Path = Path("../../data/knowledge")
-    snapshot_dir: Path = Path("../../data/knowledge/snapshot")
+    snapshot_dir: Path = Path("../../deploy/data/knowledge")
+    escalations_db_path: Path = Path("../../data/knowledge/escalations.sqlite")
+
+    # Cosine similarity of the best evidence; below this the question is escalated unanswered.
+    relevance_threshold: float = 0.70
+    query_default_top_k: int = 5
+    query_max_top_k: int = 10
+    question_max_chars: int = 2000
+    answer_max_tokens: int = 1200
+    snippet_chars: int = 240
+    # Proxies in front of the app that append to X-Forwarded-For (Caddy, the HF proxy). 0 = none.
+    trusted_proxy_hops: int = 0
+
+    refresh_enabled: bool = False
+    refresh_hour_utc: int = 3
     prompts_dir: Path = Path("../../prompts/knowledge")
     pricing_path: Path = Path("../../config/pricing.json")
 
