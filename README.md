@@ -17,10 +17,18 @@ Architecture and deployment: [DESIGN.md](DESIGN.md). Current work: [PLAN.md](PLA
 ## Run locally
 
 ```powershell
-copy .env.example .env      # then set ANTHROPIC_API_KEY
-npm run setup               # npm install + one venv per Python service
+npm run setup               # .env (if missing), npm install, one venv per Python service
 npm run dev                 # knowledge :8001, inbox :8002, scoping :8003, web :5173
 npm run smoke               # in a second terminal: checks every /health
+```
+
+Open http://localhost:5173. The default `.env` uses the `stub` LLM provider, so no key is needed and generated text is marked `[stub]`. For real answers set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` in `.env` and restart.
+
+The help center index is not in git. Until it is built, Knowledge has no evidence and escalates every question:
+
+```powershell
+npm run ingest -- --limit 200    # crawls about 1 article a second; omit --limit for all of them
+npm run index                    # downloads the embedding model on first use
 ```
 
 ## Commands

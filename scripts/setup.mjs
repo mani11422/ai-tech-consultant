@@ -1,7 +1,7 @@
-// Installs Node workspaces and creates one venv per Python service.
+// Creates .env if missing, installs Node workspaces and creates one venv per Python service.
 // Set PYTHON to choose the interpreter (default: python). Requires Python 3.12+.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,6 +25,13 @@ if (!npmCli) {
   console.error('run this through npm: npm run setup');
   process.exit(2);
 }
+// The defaults run everything locally on the stub provider; an existing file is never touched.
+const envFile = path.join(root, '.env');
+if (!existsSync(envFile)) {
+  copyFileSync(path.join(root, '.env.example'), envFile);
+  console.log('created .env from .env.example');
+}
+
 run(process.execPath, [npmCli, 'install'], root);
 
 for (const service of pythonServices) {
