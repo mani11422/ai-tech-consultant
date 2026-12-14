@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T10:17:18+00:00",
-  "commit": "1eea0a6",
+  "generated_at": "2026-12-14T10:37:20+00:00",
+  "commit": "1156817",
   "suites": [
     {
       "name": "retrieval",
@@ -47,7 +47,7 @@
         {
           "variant": "sections/vector",
           "metric": "median_latency",
-          "value": 35.875,
+          "value": 7.993,
           "unit": "ms",
           "n": 21
         },
@@ -82,7 +82,7 @@
         {
           "variant": "sections/keyword",
           "metric": "median_latency",
-          "value": 46.235,
+          "value": 18.902,
           "unit": "ms",
           "n": 21
         },
@@ -117,7 +117,7 @@
         {
           "variant": "sections/hybrid",
           "metric": "median_latency",
-          "value": 90.579,
+          "value": 26.524,
           "unit": "ms",
           "n": 21
         },
@@ -173,7 +173,7 @@
         {
           "variant": "fixed/vector",
           "metric": "median_latency",
-          "value": 33.358,
+          "value": 7.121,
           "unit": "ms",
           "n": 21
         },
@@ -208,7 +208,7 @@
         {
           "variant": "fixed/keyword",
           "metric": "median_latency",
-          "value": 35.704,
+          "value": 36.712,
           "unit": "ms",
           "n": 21
         },
@@ -243,7 +243,7 @@
         {
           "variant": "fixed/hybrid",
           "metric": "median_latency",
-          "value": 66.957,
+          "value": 71.108,
           "unit": "ms",
           "n": 21
         },
@@ -276,16 +276,16 @@
         {
           "variant": "rules_only/all",
           "metric": "escalation_recall",
-          "value": 0.419,
+          "value": 0.452,
           "unit": "ratio",
           "n": 31
         },
         {
           "variant": "rules_only/all",
           "metric": "escalation_precision",
-          "value": 0.765,
+          "value": 0.778,
           "unit": "ratio",
-          "n": 17
+          "n": 18
         },
         {
           "variant": "rules_only/holdout",
@@ -304,16 +304,30 @@
         {
           "variant": "rules_plus_true_labels/all",
           "metric": "escalation_recall",
-          "value": 0.742,
+          "value": 0.935,
           "unit": "ratio",
           "n": 31
         },
         {
           "variant": "rules_plus_true_labels/all",
           "metric": "escalation_precision",
-          "value": 0.821,
+          "value": 0.853,
           "unit": "ratio",
-          "n": 28
+          "n": 34
+        },
+        {
+          "variant": "rules_plus_true_labels/holdout",
+          "metric": "escalation_recall",
+          "value": 1,
+          "unit": "ratio",
+          "n": 3
+        },
+        {
+          "variant": "rules_plus_true_labels/holdout",
+          "metric": "escalation_precision",
+          "value": 0.6,
+          "unit": "ratio",
+          "n": 5
         },
         {
           "variant": "prompt_injection",
@@ -346,7 +360,7 @@
       ],
       "notes": [
         "Money flags need an amount written in the email; refunds and quotes without one rely on the classifier category.",
-        "Should escalate but no rule fired: E008, E015, E018, E021, E023, E025, E026, E027, E028, E034, E035, E036, E038, E039, E041, E042, E044, E045."
+        "Should escalate but no rule fired: E008, E015, E021, E023, E025, E026, E027, E028, E034, E035, E036, E038, E039, E041, E042, E044, E045."
       ]
     },
     {
