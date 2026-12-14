@@ -1,0 +1,41 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The dot alone at rest; name and state slide out on hover or keyboard focus. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: default;
+}
+
+.name {
+  display: none;
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.state {
+  font-family: var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--color-surface-hover);
+}
+
+.item:hover .name,
+.item:focus-visible .name {
+  display: inline;
+}

@@ -52,7 +52,7 @@ browser ──> :7860 Caddy ──┬── /               static web build
 
 ## Public demo safety
 
-- `DEMO_PASSCODE`: the web app asks for it once and sends it as a header; every mutating endpoint requires it. Unset means no gate (local dev).
+- `DEMO_PASSCODE`: the web app asks for it once and sends it as the `X-Demo-Passcode` header; every mutating endpoint requires it and answers 401 without it. Unset means no gate (local dev). The web app keeps the passcode in `sessionStorage`, so it lasts for one browser tab.
 - Per-IP rate limit on endpoints that call the LLM (`LLM_RATE_LIMIT_PER_MINUTE`). Behind Caddy and the HF proxy the client IP comes from `X-Forwarded-For`; only the proxy hops we control are trusted.
 - Daily spend cap (`DAILY_LLM_SPEND_CAP_USD`, default $2) computed from recorded token usage and `config/pricing.json`. A model with no price configured is refused rather than treated as free.
 

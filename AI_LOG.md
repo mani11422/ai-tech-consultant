@@ -25,3 +25,11 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Assistant chose: own RFC 9309 robots matcher because `urllib.robotparser` ignores the `*` and `$` wildcards the site uses; a global request pacer (1 request start per second) rather than a per-worker delay; hashing the parsed article rather than raw HTML because pages carry rotating banners; a `seq` column on `pages` to keep sitemap order; test fixtures trimmed to the article element plus one banner.
 - Found and fixed during the real run: images wrapped in `<strong>` produced `**![](...)**`.
 - Checked: 51 knowledge tests; real run `--limit 20` (20 stored, 0 failed, 79 images); a second run skipped the 20 unchanged pages.
+
+## 2026-12-14 PW-1 web shell and Knowledge workspace
+
+- Human decided: stack (react-router, TanStack Query, CSS modules on tokens.css, no component library), the Knowledge API contract, the screens and states, a mock layer behind `VITE_USE_MOCKS`, the passcode gate behaviour.
+- Assistant chose: `X-Demo-Passcode` as the header name (recorded in DESIGN.md for the backend); one `Transport` seam shared by `fetch`, the mock layer and tests, so mocks exercise the real typed client; zod checks on every response, shown as "sent a response this app does not understand" rather than a broken render; citation markers that point past the received sources stay literal text; mock answers paraphrase real help center articles from the P1A crawl, with their real URLs and screenshots.
+- Found while checking screenshots and fixed: a trailing full stop wrapped alone after `[1][2]`; "now ago" in the escalation panel; the open-escalation count did not refresh after an escalated answer.
+- Checked: `npm run lint` (clean), `npm run test` (web 27, inbox 16, knowledge 51, scoping 17 passing), `npm run build --workspace web`, screenshots of the mocked app at 1280x800 in headless Chrome.
+- Not checked: against the real Knowledge API (not built yet); the 401 path against a real server; browsers other than Chrome.

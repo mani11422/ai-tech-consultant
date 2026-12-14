@@ -1,0 +1,242 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.question {
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.escalated {
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.escalated:hover span {
+  text-decoration: underline;
+}
+
+.answerText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  line-height: 1.6;
+}
+
+.answerText ul,
+.answerText ol {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.answerText li + li {
+  margin-top: var(--space-1);
+}
+
+.cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  margin: 0 1px;
+  padding: 0 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--color-accent);
+  text-decoration: none;
+  vertical-align: 2px;
+  background: var(--color-accent-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.cite:hover,
+.citeActive {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+  border-top: var(--border);
+}
+
+.meta div {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.meta dt {
+  color: var(--color-text-subtle);
+}
+
+.meta dd {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.selectable {
+  user-select: all;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.asideTitle {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-subtle);
+}
+
+.asideEmpty {
+  font-size: var(--text-13);
+  color: var(--color-text-muted);
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border);
+}
+
+.source {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-1);
+  border-bottom: var(--border);
+  transition: background-color var(--duration-fast);
+}
+
+.sourceActive,
+.source:target {
+  background: var(--color-accent-subtle);
+}
+
+.sourceIndex {
+  flex: none;
+  width: 16px;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+  text-align: right;
+}
+
+.sourceBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sourceTitle {
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.sourceTitle:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.externalIcon {
+  margin-left: var(--space-1);
+  vertical-align: -1px;
+  color: var(--color-text-subtle);
+}
+
+.sourceSection {
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+}
+
+.sourceDomain {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+
+.shots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shot {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.thumbLink {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.thumb {
+  display: block;
+  width: 112px;
+  height: 72px;
+  object-fit: cover;
+  object-position: top left;
+  background: var(--color-surface-muted);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.shotSummary {
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.citeRun {
+  white-space: nowrap;
+}

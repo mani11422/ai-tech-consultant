@@ -1,35 +1,46 @@
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
+import { RouterProvider, type createBrowserRouter } from 'react-router';
 
-const workspaces = ['Knowledge', 'Inbox', 'Scopes', 'Evals'] as const;
-type Workspace = (typeof workspaces)[number];
+import { ApiProvider, type Api } from './api/context';
+import { PasscodeRequired, isRetryable } from './api/errors';
+import { createPasscodeGate, type PasscodeGate } from './shell/passcodeGate';
+import { PasscodeScreen } from './shell/PasscodeScreen';
 
-export function App() {
-  const [active, setActive] = useState<Workspace>('Knowledge');
+type Router = ReturnType<typeof createBrowserRouter>;
+
+const maxQueryRetries = 1;
+
+export function createQueryClient(gate: PasscodeGate): QueryClient {
+  const onError = (error: unknown) => {
+    if (error instanceof PasscodeRequired) {
+      gate.require();
+    }
+  };
+  return new QueryClient({
+    queryCache: new QueryCache({ onError }),
+    mutationCache: new MutationCache({ onError }),
+    defaultOptions: {
+      queries: {
+        retry: (failures, error) =>
+          !(error instanceof PasscodeRequired) && isRetryable(error) && failures < maxQueryRetries,
+        refetchOnWindowFocus: false,
+      },
+      mutations: { retry: false },
+    },
+  });
+}
+
+export function App({ api, router }: { api: Api; router: Router }) {
+  const [gate] = useState(createPasscodeGate);
+  const [queryClient] = useState(() => createQueryClient(gate));
 
   return (
-    <div className="shell">
-      <nav className="sidebar" aria-label="Workspaces">
-        <div className="sidebar-title">AI Tech Consultant</div>
-        {workspaces.map((name) => (
-          <button
-            key={name}
-            type="button"
-            className="sidebar-item"
-            aria-current={name === active ? 'page' : undefined}
-            onClick={() => {
-              setActive(name);
-            }}
-          >
-            {name}
-          </button>
-        ))}
-      </nav>
-      <header className="topbar">
-        <h1 className="topbar-title">{active}</h1>
-      </header>
-      <main className="content">
-        <p className="empty-state">{active} is not built yet.</p>
-      </main>
-    </div>
+    <ApiProvider api={api}>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <PasscodeScreen gate={gate} />
+      </QueryClientProvider>
+    </ApiProvider>
   );
 }

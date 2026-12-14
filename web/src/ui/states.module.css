@@ -1,0 +1,42 @@
+.state {
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--text-13);
+  color: var(--color-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-13);
+  color: var(--color-failed);
+  background: var(--color-failed-bg);
+  border: var(--border);
+  border-color: color-mix(in srgb, var(--color-failed) 20%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.errorText {
+  flex: 1;
+}
+
+.skeleton {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  animation: pulse var(--duration-skeleton) ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

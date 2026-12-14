@@ -1,0 +1,141 @@
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.withPanel {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+.list {
+  overflow: auto;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+.toolbarNote {
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--color-surface-muted);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 22px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.segment:hover {
+  color: var(--color-text);
+}
+
+.segmentActive {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.segmentCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.message {
+  padding: 0 var(--space-4);
+}
+
+.table {
+  width: 100%;
+  font-size: var(--text-13);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--row-height);
+  padding: 0 var(--space-4);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-subtle);
+  text-align: left;
+  background: var(--color-surface-muted);
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+
+.table th:first-child {
+  width: 52%;
+}
+
+.table td {
+  height: var(--row-height);
+  padding: 6px var(--space-4);
+  vertical-align: top;
+  border-bottom: var(--border);
+}
+
+.row {
+  cursor: pointer;
+}
+
+.row:hover td {
+  background: var(--color-surface-hover);
+}
+
+.rowSelected td,
+.rowSelected:hover td {
+  background: var(--color-accent-subtle);
+}
+
+.questionCell {
+  color: var(--color-text);
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.reasonCell {
+  color: var(--color-text-muted);
+}
+
+.table .ageCell {
+  width: 72px;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.table th.ageCell {
+  font-family: var(--font-ui);
+}
