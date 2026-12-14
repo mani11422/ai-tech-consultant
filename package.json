@@ -26,6 +26,9 @@
     "eval": "python evals/run.py",
     "smoke": "node scripts/smoke.mjs",
     "ingest": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.ingest",
+    "index": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.index",
+    "describe-images": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.index.describe_images",
+    "search": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.search",
     "docker:up": "docker compose up --build"
   },
   "devDependencies": {

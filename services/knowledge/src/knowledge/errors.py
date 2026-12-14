@@ -32,3 +32,7 @@ class ArticleParseError(KnowledgeError):
 
 class SourceUnavailable(KnowledgeError):
     """robots.txt or the sitemap could not be read, so a crawl cannot start safely."""
+
+
+class ImageFetchFailed(KnowledgeError):
+    pass

@@ -47,7 +47,27 @@ class Settings(BaseSettings):
     crawl_backoff_max_seconds: float = 30.0
     image_context_chars: int = 200
     ingest_db_path: Path = Path("../../data/knowledge/ingest.sqlite")
+
+    index_db_path: Path = Path("../../data/knowledge/index.sqlite")
+    chunk_strategy: Literal["sections", "fixed"] = "sections"
+    chunk_min_tokens: int = 350
+    chunk_max_tokens: int = 500
+    chunk_overlap_tokens: int = 60
+    # A short paragraph right before a numbered list or table is its lead-in; keep them together.
+    chunk_lead_in_max_tokens: int = 80
+    fixed_chunk_tokens: int = 500
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: Path = Path("../../data/models")
+    embedding_batch_size: int = 32
+    # bge models expect this instruction on queries, not on passages.
+    embedding_query_prefix: str = "Represent this sentence for searching relevant passages: "
+    retrieval_candidates: int = 20
+    rrf_k: int = 60
+    search_default_k: int = 5
+
     max_image_descriptions: int = 100
+    image_max_bytes: int = 5_000_000
+    image_description_max_tokens: int = 1024
     data_dir: Path = Path("../../data/knowledge")
     snapshot_dir: Path = Path("../../data/knowledge/snapshot")
     prompts_dir: Path = Path("../../prompts/knowledge")

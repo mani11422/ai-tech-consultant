@@ -43,3 +43,12 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Found while checking screenshots and fixed: two sibling components shared a React key, the draft header shrank when the draft was long, history timestamps wrapped.
 - Checked: `npm run lint` (clean), `npm run test` (web 44, inbox 16, knowledge 72, scoping 17 passing), `npm run build --workspace web`, screenshots of the mocked Inbox at 1280x800 in headless Chrome (`docs/screenshots/inbox/`).
 - Not checked: against a real inbox service (P2 not built); keyboard shortcuts beyond j/k, a and e in tests; browsers other than Chrome.
+
+## 2026-12-14 P1B index and retrieval
+
+- Human decided: two chunking strategies (sections, fixed 500) behind one interface; numpy brute-force cosine over vectors in SQLite instead of ChromaDB; fastembed `BAAI/bge-small-en-v1.5` locally; FTS5 BM25; RRF with k=60 over vector top 20 and keyword top 20; image descriptions with FAST, cached by image hash, capped, and never indexed on the stub; deactivated articles lose all chunks; index while the crawl runs, reading its database without writing.
+- Assistant chose: 4 characters per token as the size estimate (no tokenizer dependency); a lead-in paragraph is kept with the following numbered list or table when it ends with ":" or is at most 80 tokens; tables split by rows with the header repeated; vectors, chunks and FTS rows in one SQLite file so an article changes in one transaction; a config key (strategy, sizes, model) that forces a rebuild when it changes; re-embedding only chunks whose content hash changed; image priority = 2 x numbered steps + settings words; keyword queries drop stopwords and OR the remaining terms.
+- Found and fixed: the search CLI crashed on the Windows console code page on characters like "←"; it now writes UTF-8.
+- Checked: 72 knowledge tests (21 new); full index of the finished crawl, 1,560 articles into 5,054 chunks in 1,037 s on CPU; a second run indexed nothing in 0.3 s; `describe-images` on the stub reported 6,295 candidate images and 100 pending, wrote nothing; 5 email queries in all three modes.
+- Seen in those 5 queries, not yet measured: vector search put a relevant article first for all 5; keyword search was often thrown off by numbers ("10", "5") matching numbered steps and by long API reference pages, and in 3 of 5 queries it pulled hybrid below vector. To be decided with retrieval evals, not by tuning on 5 queries.
+- Not checked: real image descriptions (no API key); the fixed strategy on real data.

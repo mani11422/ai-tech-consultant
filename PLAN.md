@@ -18,10 +18,11 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 
 ## P1B Knowledge: index
 
-- [ ] Image descriptions with FAST, cached by image hash, at most `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS`
-- [ ] Chunker that respects headings
-- [ ] SQLite FTS5 keyword index and Chroma vector index
-- [ ] Hybrid retrieval with reciprocal rank fusion (`rrf.py`)
+- [x] Image descriptions with FAST, cached by image hash, at most `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS` (code done; not run on the real model yet)
+- [x] Chunker that respects headings, plus a fixed-size chunker for comparison
+- [x] SQLite FTS5 keyword index and vectors in SQLite searched with numpy (see DESIGN.md)
+- [x] Hybrid retrieval with reciprocal rank fusion (`rrf.py`)
+- [x] CLIs: `npm run index`, `npm run search`, `npm run describe-images`
 - [ ] Snapshot build command that writes `deploy/data/knowledge`
 
 ## P1C Knowledge: answer and escalate

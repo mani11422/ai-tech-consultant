@@ -25,17 +25,20 @@ npm run smoke               # in a second terminal: checks every /health
 
 ## Commands
 
-| Command                        | Does                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| `npm run setup`                | installs Node workspaces and creates `services/*/.venv`                               |
-| `npm run dev`                  | runs all four processes with reload                                                   |
-| `npm run test`                 | pytest for Python services, vitest for inbox and web                                  |
-| `npm run lint`                 | ruff, eslint, prettier, tsc                                                           |
-| `npm run format`               | ruff format and prettier                                                              |
-| `npm run eval`                 | runs eval suites; see [EVALS.md](EVALS.md)                                            |
-| `npm run ingest -- --limit 20` | crawls the help center into `data/knowledge/ingest.sqlite`; also `--full`, `--resume` |
-| `npm run smoke`                | health check; `-- --base-url http://localhost:7860` for the image                     |
-| `npm run docker:up`            | builds and runs the production image on :7860                                         |
+| Command                                                     | Does                                                                                                             |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `npm run setup`                                             | installs Node workspaces and creates `services/*/.venv`                                                          |
+| `npm run dev`                                               | runs all four processes with reload                                                                              |
+| `npm run test`                                              | pytest for Python services, vitest for inbox and web                                                             |
+| `npm run lint`                                              | ruff, eslint, prettier, tsc                                                                                      |
+| `npm run format`                                            | ruff format and prettier                                                                                         |
+| `npm run eval`                                              | runs eval suites; see [EVALS.md](EVALS.md)                                                                       |
+| `npm run ingest -- --limit 20`                              | crawls the help center into `data/knowledge/ingest.sqlite`; also `--full`, `--resume`                            |
+| `npm run index`                                             | chunks, embeds and indexes crawled articles into `data/knowledge/index.sqlite`; only changed articles are redone |
+| `npm run search -- "how do I change my logo" --mode hybrid` | searches the index; modes `vector`, `keyword`, `hybrid`                                                          |
+| `npm run describe-images -- --limit 10`                     | describes screenshots with the FAST model and indexes them; on the stub it only reports the pending count        |
+| `npm run smoke`                                             | health check; `-- --base-url http://localhost:7860` for the image                                                |
+| `npm run docker:up`                                         | builds and runs the production image on :7860                                                                    |
 
 ## Layout
 

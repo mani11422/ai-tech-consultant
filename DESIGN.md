@@ -12,7 +12,7 @@ An internal tool for a small SaaS company with three jobs:
 
 | Service   | Stack                   | Port | Owns                                                       |
 | --------- | ----------------------- | ---- | ---------------------------------------------------------- |
-| knowledge | Python, FastAPI         | 8001 | crawl, index (SQLite + Chroma), answers, escalations       |
+| knowledge | Python, FastAPI         | 8001 | crawl, index (SQLite + numpy), answers, escalations        |
 | inbox     | TypeScript, Express     | 8002 | classification, drafts, review queue, autonomy, feedback   |
 | scoping   | Python, FastAPI         | 8003 | scoping agents, projects, baselines, diffs                 |
 | web       | React, Vite, TypeScript | 5173 | one app with Knowledge, Inbox, Scopes and Evals workspaces |
@@ -23,11 +23,11 @@ Each service has one settings object, one LLM client wrapper, one place that map
 
 ## Data
 
-| Data                                                    | Where (dev)       | Where (prod)                                     | Lifetime              |
-| ------------------------------------------------------- | ----------------- | ------------------------------------------------ | --------------------- |
-| Knowledge snapshot (SQLite, Chroma, image descriptions) | `data/knowledge/` | `/app/deploy/data/knowledge` (in image, Git LFS) | rebuilt by ingest     |
-| Escalations, reviews, autonomy state, scope versions    | `data/<service>/` | `/tmp/data/<service>`                            | lost on Space restart |
-| LLM call records and spend ledger                       | `data/<service>/` | `/tmp/data/<service>`                            | lost on Space restart |
+| Data                                                     | Where (dev)       | Where (prod)                                     | Lifetime              |
+| -------------------------------------------------------- | ----------------- | ------------------------------------------------ | --------------------- |
+| Knowledge snapshot (SQLite, vectors, image descriptions) | `data/knowledge/` | `/app/deploy/data/knowledge` (in image, Git LFS) | rebuilt by ingest     |
+| Escalations, reviews, autonomy state, scope versions     | `data/<service>/` | `/tmp/data/<service>`                            | lost on Space restart |
+| LLM call records and spend ledger                        | `data/<service>/` | `/tmp/data/<service>`                            | lost on Space restart |
 
 The Space disk is not persistent, so the expensive part (the crawled and indexed help center) is built offline and shipped inside the image. Runtime state is cheap and is re-seeded on startup so the demo never opens empty.
 
@@ -67,7 +67,15 @@ Total API spend for the project must stay under $5, so cost is designed in rathe
 - **One ledger.** All three services write call records to one SQLite file (`LLM_LEDGER_PATH`) with an identical `llm_calls` table, and each checks today's total across all services before calling. This is the one piece of state the services share. It is a data contract, not shared code; it exists so the cap is a true total rather than three separate caps.
 - **Limits of the cap.** It is daily, and in production the ledger lives in `/tmp`, so a Space restart resets it. It does not enforce the lifetime $5. Set a spend limit on the Anthropic account as the hard backstop.
 
+## Retrieval
+
+- **Chunks.** The default `sections` strategy splits on headings and keeps a section whole when it fits in 500 estimated tokens (4 characters per token). Short neighbouring sections are merged up to 350 tokens. Long sections are split on natural boundaries: a heading stays with what follows, a lead-in ("To change the logo:") stays with its numbered list or table, tables split by rows with the header repeated, then list items, then sentences. Only pieces of a long section carry a 60-token overlap. A `fixed` 500-token strategy exists for comparison in evals. Each chunk's id is a hash of article id, section path and position, so re-chunking an unchanged section gives the same id.
+- **Vectors in SQLite, searched with numpy, instead of Chroma.** The help center is about 1,560 articles and a few thousand chunks. At 384 dimensions that is a few MB of float32, and a brute-force cosine search over it (one matrix-vector product) takes milliseconds. A vector database adds a dependency, its own on-disk format and a second store to keep consistent with the keyword index, without any benefit at this size. With vectors in the same SQLite file as the chunks and the FTS5 table, an article's chunks, vectors and keyword rows change in one transaction, so a removed article can never be cited from one index while gone from the other. The snapshot is one file. Revisit if the corpus grows past roughly a few hundred thousand chunks.
+- **Embeddings.** `BAAI/bge-small-en-v1.5` through fastembed (ONNX, CPU, no API cost). Queries get the bge retrieval instruction; passages do not.
+- **Search.** Keyword search is FTS5 BM25 over the chunk text with its title and section path. Hybrid takes the vector top 20 and the keyword top 20 and fuses them with reciprocal rank fusion (`k=60`). Every hit records which retriever found it and at what rank.
+- **Incremental indexing.** The indexer reads the crawl database read-only, so it runs while a crawl is writing. It compares each article's content hash with what it last indexed, re-embeds only chunks whose text changed, deletes chunks that disappeared, and deletes every chunk of an article that is no longer active. A change to the chunking settings or embedding model triggers a full rebuild.
+- **Images.** Screenshots are described by the FAST model into a fixed structure (summary, UI labels, fields or settings, steps shown, uncertainty), cached by the hash of the image bytes, and indexed as their own chunk linked to the article and the image URL. Images in articles with more numbered steps and settings words go first, up to `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS`. On the stub provider nothing is described or indexed, because placeholder text would pollute search; the command reports how many are pending.
+
 ## Open decisions
 
-- Embedding model for Chroma (local vs hosted). Decide in P1B with retrieval evals.
 - Whether autonomy thresholds are per category or per sender domain. Decide in P2.
