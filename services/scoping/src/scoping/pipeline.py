@@ -20,6 +20,7 @@ class Pipeline:
             for name, version in PROMPT_VERSIONS.items()
         }
         self._settings = settings
+        self._stub = llm.provider_name == "stub"
         self._analyst = TranscriptAnalyst(settings, llm, prompts["extract"])
         self._feasibility = FeasibilityChecker(settings, knowledge, llm, prompts["feasibility"])
         self._scope = ScopeWriter(settings, llm, prompts["scope"])
@@ -56,7 +57,7 @@ class Pipeline:
         rate = self._settings.hourly_rate_inr
         scope = await self._scope.write(requirements, open_questions)
         estimate = await self._estimator.estimate(scope)
-        proposal = write_proposal(client, scope, estimate, rate)
+        proposal = write_proposal(client, scope, estimate, rate, stub=self._stub)
         return Draft(
             requirements=requirements,
             scope=scope,

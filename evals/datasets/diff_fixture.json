@@ -1,0 +1,30 @@
+{
+  "notes": "Hand-written from meetings A and C. matches is what a correct matcher would return.",
+  "baseline": [
+    { "id": "REQ-001", "description": "Area filter with 30 to 40 Pune localities." },
+    { "id": "REQ-002", "description": "Compare up to three tutors side by side." },
+    { "id": "REQ-003", "description": "Fees filter shown as a range." }
+  ],
+  "found": [
+    { "id": "REQ-001", "description": "Area filter with 34 localities, without PCMC." },
+    { "id": "REQ-002", "description": "Move tutor comparison out of this phase." },
+    { "id": "REQ-003", "description": "Language of teaching filter." },
+    { "id": "REQ-004", "description": "Android app with profile view notifications." },
+    { "id": "REQ-005", "description": "Whether free tutors appear in Smart Match." }
+  ],
+  "matches": [
+    { "new_index": 0, "baseline_id": "REQ-001", "relation": "modified", "reason": "Count fixed." },
+    { "new_index": 1, "baseline_id": "REQ-002", "relation": "removed", "reason": "Dropped." },
+    { "new_index": 2, "baseline_id": null, "relation": "new", "reason": "New filter." },
+    { "new_index": 3, "baseline_id": null, "relation": "out_of_scope", "reason": "An app." },
+    { "new_index": 4, "baseline_id": null, "relation": "unresolved", "reason": "Not decided." }
+  ],
+  "expected": {
+    "added": ["REQ-004"],
+    "removed": ["REQ-002"],
+    "modified": ["REQ-001"],
+    "out_of_scope": ["Android app with profile view notifications."],
+    "unresolved": [null],
+    "requirements": ["REQ-001", "REQ-003", "REQ-004"]
+  }
+}

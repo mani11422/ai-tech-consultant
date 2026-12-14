@@ -1,0 +1,209 @@
+{
+  "notes": "Written on 2026-12-14 by the assistant from indexed help-center articles. Not reviewed by a person. expected_urls are the articles that answer the question.",
+  "cases": [
+    {
+      "id": "D01",
+      "style": "direct",
+      "question": "How do I set up a 301 redirect from an old page address to a new one?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000682632-301-redirects",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000088694-import-301-redirects-via-csv-file"
+      ]
+    },
+    {
+      "id": "D02",
+      "style": "direct",
+      "question": "How do I install an SSL certificate bought from another provider?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000069456-install-3rd-party-ssl"
+      ]
+    },
+    {
+      "id": "D03",
+      "style": "direct",
+      "question": "How do I charge tax or VAT on membership payments?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000076725-tax-and-vat-manager"
+      ]
+    },
+    {
+      "id": "D04",
+      "style": "direct",
+      "question": "Can new members get a free trial period before they are billed?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000046572-free-trial-period",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000072584-free-trial-payment-intents-stripe"
+      ]
+    },
+    {
+      "id": "D05",
+      "style": "direct",
+      "question": "How do I turn on two-factor authentication for the admin login?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000100753-enhancing-security-with-two-factor-authentication-2fa-"
+      ]
+    },
+    {
+      "id": "D06",
+      "style": "direct",
+      "question": "How do I enable Google reCAPTCHA on my website forms?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000019817-guide-8-how-to-enable-form-security-with-google-recaptcha"
+      ]
+    },
+    {
+      "id": "D07",
+      "style": "direct",
+      "question": "How do I edit the links in the top header menu?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000033106-how-to-edit-the-top-header-menu",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000019749-guide-6-how-to-edit-main-menu-dropdown-links",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000034716-toolbox-menu-manager"
+      ]
+    },
+    {
+      "id": "D08",
+      "style": "direct",
+      "question": "How do I import members from a CSV file?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000568062-mandatory-fields-for-member-imports"
+      ]
+    },
+    {
+      "id": "D09",
+      "style": "direct",
+      "question": "How do I make member reviews wait for approval before they are published?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000014153-setting-up-how-member-reviews-are-approved-on-the-website"
+      ]
+    },
+    {
+      "id": "D10",
+      "style": "direct",
+      "question": "Where do I change the meta title of the homepage?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000045044-how-to-change-the-meta-title-of-the-homepage"
+      ]
+    },
+    {
+      "id": "D11",
+      "style": "direct",
+      "question": "How do I generate a Google sitemap for the site?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000682659-google-sitemap-generator",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000110624-google-sitemap-generator-pages-left-out-of-the-sitemap"
+      ]
+    },
+    {
+      "id": "D12",
+      "style": "direct",
+      "question": "How do I change the default language of the website?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000682670-how-to-edit-change-default-language-of-websites"
+      ]
+    },
+    {
+      "id": "D13",
+      "style": "direct",
+      "question": "How do I let members upgrade or downgrade their membership plan?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000008978-how-to-setup-upgrade-downgrade-options-for-membership-plans"
+      ]
+    },
+    {
+      "id": "D14",
+      "style": "direct",
+      "question": "How do I move or delete all members of one membership plan at once?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000021382-bulk-delete-or-move-all-members-from-a-specific-membership-plan"
+      ]
+    },
+    {
+      "id": "D15",
+      "style": "direct",
+      "question": "How do I create recurring events?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000050725-how-to-enable-the-recurring-events"
+      ]
+    },
+    {
+      "id": "D16",
+      "style": "direct",
+      "question": "How do I edit the text of the emails the site sends to members?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000003538-managing-and-editing-email-templates"
+      ]
+    },
+    {
+      "id": "E01",
+      "style": "email",
+      "question": "Hi, we want to show 6 'featured' gyms on the home page, the ones who paid for the Premium plan. Is this possible without custom coding? Thx",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000048094-featured-members-on-homepage",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000099554-design-settings-homepage-select-content-to-display-streaming-featured-members",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000059855-how-to-search-for-featured-members-in-the-database"
+      ]
+    },
+    {
+      "id": "E02",
+      "style": "email",
+      "question": "Hi Meera, our marketing person wants Google Analytics 4 on the site. She gave me a code starting with G-XXXX. Where do I paste it? Thanks a lot!",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000682660-installing-google-analytics-tracking-code-easy-method-",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000093352-manually-embed-google-analytics-4-code-advanced-method-",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000108611-installing-google-analytics-tracking-code"
+      ]
+    },
+    {
+      "id": "E03",
+      "style": "email",
+      "question": "Hi, our makeup artists upload nice HD photos but on the listing card they look blurry and the face gets cut from the top. Very bad!! Can you check?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000000238-recommended-image-sizes-homepage-background-image-profile-image-logo-image-"
+      ]
+    },
+    {
+      "id": "E04",
+      "style": "email",
+      "question": "Hi team, not a big issue but our site takes quite long to open on mobile data, maybe 6-7 seconds. Anything we can do?",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000109762-settings-domain-manager-speed-tests"
+      ]
+    },
+    {
+      "id": "E05",
+      "style": "email",
+      "question": "Hi Arjun, where in the BD admin can I download the invoices for what members paid us? Need them for GST filing.",
+      "expected_urls": [
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000674169-how-to-download-invoices",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000047892-downloadable-pdf-invoices-add-on",
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000041145-modifying-invoices"
+      ]
+    },
+    {
+      "id": "U01",
+      "style": "unanswerable",
+      "question": "When can your developer Meera get on a call with us this week?",
+      "expected_urls": []
+    },
+    {
+      "id": "U02",
+      "style": "unanswerable",
+      "question": "How much advance did we pay your agency for the Bhopal hospital project?",
+      "expected_urls": []
+    },
+    {
+      "id": "U03",
+      "style": "unanswerable",
+      "question": "Can you recommend a good wedding caterer in Indore for my cousin's wedding?",
+      "expected_urls": []
+    },
+    {
+      "id": "U04",
+      "style": "unanswerable",
+      "question": "Which mutual fund should I invest in to pay for my directory next year?",
+      "expected_urls": []
+    }
+  ]
+}

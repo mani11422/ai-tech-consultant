@@ -83,6 +83,8 @@ class Settings(BaseSettings):
     question_max_chars: int = 2000
     answer_max_tokens: int = 1200
     snippet_chars: int = 240
+    extractive_passages: int = 3
+    extractive_passage_chars: int = 400
     # Proxies in front of the app that append to X-Forwarded-For (Caddy, the HF proxy). 0 = none.
     trusted_proxy_hops: int = 0
 

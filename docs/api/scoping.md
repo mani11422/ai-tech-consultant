@@ -170,6 +170,7 @@ Runs the pipeline and answers with the new draft version (same shape as `GET ...
 - `quote` and `timestamp` are `null` for requirements with no source line. `quote_verified` is true only when the service found the quote in the transcript.
 - `feasibility_note` says why, including when the Knowledge service could not be reached.
 - `totals` is the plain sum of the tasks. `buffer_pct` is the risk buffer applied on top in the proposal's price.
+- With `LLM_PROVIDER=stub`, `proposal_md` starts with "Stub output: no LLM configured. Hours and text are placeholders." and generated strings start with `[stub]`.
 - `consistency_issues` is a list of strings. An empty list means the proposal passed the checks.
 
 On a follow-up version, `changes` is:

@@ -58,7 +58,7 @@ Version 1. The Knowledge service (`services/knowledge`, port 8001) implements th
 - `images` are screenshots whose descriptions were in the evidence; empty until images are described.
 - An expert answer used as evidence has an id starting `expert:` and an empty `url`.
 - `status` is `insufficient_evidence` when the best similarity is below `KNOWLEDGE_RELEVANCE_THRESHOLD`, the model says the evidence is insufficient, or its answer cites nothing. Then `sources` and `images` are empty, `escalation_id` is set, and `model` is `none` if no model was called.
-- On the stub provider the answer is a fixed `[stub]` sentence citing the first evidence block.
+- With `LLM_PROVIDER=stub` (no model) the answer is extractive: it starts with "No LLM configured: showing the most relevant help-center passages." and quotes up to 3 retrieved passages with `[n]` markers. `model` is `none` and `prompt_version` is `extractive.v1`. `status` follows the same relevance threshold.
 
 ## GET /v1/escalations
 

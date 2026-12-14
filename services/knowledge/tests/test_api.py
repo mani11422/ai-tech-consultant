@@ -66,16 +66,22 @@ def settings(tmp_path: Path) -> Settings:
     return built
 
 
-def test_stub_returns_an_answered_result_in_the_contract_shape(settings: Settings) -> None:
+def test_without_a_model_the_answer_is_the_retrieved_passages(settings: Settings) -> None:
     body = client_for(settings).post("/v1/query", json={"question": QUESTION}).json()
 
     assert set(body) == RESULT_KEYS
     assert body["status"] == "answered"
-    assert body["answer"].startswith("[stub]")
-    assert body["escalation_id"] is None
-    assert body["prompt_version"] == "answer.v1"
-    assert [set(s) for s in body["sources"]] == [SOURCE_KEYS]
-    assert body["images"] == []
+    assert body["answer"].startswith(
+        "No LLM configured: showing the most relevant help-center passages."
+    )
+    assert (body["model"], body["prompt_version"]) == ("none", "extractive.v1")
+    assert 1 <= len(body["sources"]) <= 3
+    assert [set(s) for s in body["sources"]] == [SOURCE_KEYS] * len(body["sources"])
+    for number, source in enumerate(body["sources"], start=1):
+        assert f"{source['title']}: " in body["answer"]
+        assert f"[{number}]" in body["answer"]
+    assert "Upload a new logo" in body["answer"]
+    assert "##" not in body["answer"]
 
 
 def test_model_citations_become_real_sources_and_unknown_ids_are_dropped(

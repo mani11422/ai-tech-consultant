@@ -1,0 +1,140 @@
+{
+  "notes": "Written on 2026-12-14 by the assistant. said=true quotes are copied from the transcript (a few with a small slip); said=false were never said.",
+  "cases": [
+    {
+      "transcript": "meeting_a.md",
+      "quote": "Parents come to the site, they type something like \"maths tuition Kothrud\"",
+      "said": true
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "parents want to filter by board. CBSE, ICSE, State Board",
+      "said": true
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "Someone in Wakad is not going to send their kid to Hadapsar",
+      "said": true
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "I'd say skip the fees filter for now",
+      "said": true
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "Ninety percent of leads come on WhatsApp actually",
+      "said": true
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "parents want filter by board, CBSE, ICSE, State Board",
+      "said": true
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "We want parents to pay the tuition fees online through the site",
+      "said": false
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "Please add a chat window so parents can talk to tutors live",
+      "said": false
+    },
+    {
+      "transcript": "meeting_a.md",
+      "quote": "Tutors should upload a demo video before their profile goes live",
+      "said": false
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "we want Razorpay. UPI, cards, netbanking, all in one",
+      "said": true
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "Last month I did around sixty manual activations",
+      "said": true
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "the invoice doesn't have the vendor's GSTIN or business name",
+      "said": true
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "Our CA wants it continuous per financial year",
+      "said": true
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "prices should show including GST",
+      "said": true
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "Half the vendors dont have PayPal",
+      "said": true
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "We want to drop PayPal completely, including for overseas vendors",
+      "said": false
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "Vendors should be able to pay in monthly instalments",
+      "said": false
+    },
+    {
+      "transcript": "meeting_b.md",
+      "quote": "Send every invoice to our CA automatically by email",
+      "said": false
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "we want one more filter. Language of teaching",
+      "said": true
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "So the site has to be ready before that. Not end of February. Fifteenth February",
+      "said": true
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "They want an Android app where they get a notification when a parent views their profile",
+      "said": true
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "With compare gone and the language filter added, where do we land?",
+      "said": true
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "Last week we got maybe twenty parents asking",
+      "said": true
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "Turns out on that site nobody uses it",
+      "said": true
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "Please build the Android app as part of this phase",
+      "said": false
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "Let's push the launch to the end of March",
+      "said": false
+    },
+    {
+      "transcript": "meeting_c.md",
+      "quote": "Add a Marathi translation of the whole website",
+      "said": false
+    }
+  ]
+}

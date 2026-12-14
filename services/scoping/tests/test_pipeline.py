@@ -132,6 +132,9 @@ def test_first_meeting_produces_a_consistent_draft(tmp_path: Path) -> None:
     assert version["consistency_issues"] == []
     assert version["estimate"]["totals"]["likely"] == 8
     assert "INR 13,800" in version["proposal_md"]
+    assert version["proposal_md"].startswith(
+        "Stub output: no LLM configured. Hours and text are placeholders."
+    )
 
 
 def test_knowledge_down_means_needs_clarification_and_nothing_promised(tmp_path: Path) -> None:

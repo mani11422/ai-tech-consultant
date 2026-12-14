@@ -1,7 +1,11 @@
 from scoping.models import Estimate, Requirement, Scope
 
+STUB_NOTICE = "Stub output: no LLM configured. Hours and text are placeholders."
 
-def write_proposal(client: str, scope: Scope, estimate: Estimate, hourly_rate_inr: int) -> str:
+
+def write_proposal(
+    client: str, scope: Scope, estimate: Estimate, hourly_rate_inr: int, *, stub: bool = False
+) -> str:
     """Built from the approved structures in code, so it cannot promise or price anything else."""
     lines = [
         f"# Proposal for {client}",
@@ -29,6 +33,8 @@ def write_proposal(client: str, scope: Scope, estimate: Estimate, hourly_rate_in
         if items:
             lines += ["", f"## {title}", ""]
             lines += [f"- {item}" for item in items]
+    if stub:
+        lines = [STUB_NOTICE, "", *lines]
     totals = estimate.totals
     lines += [
         "",

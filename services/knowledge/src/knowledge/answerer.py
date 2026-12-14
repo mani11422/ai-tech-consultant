@@ -20,6 +20,9 @@ ESCALATED_ANSWER = (
     "so the question has been passed to an expert."
 )
 MAX_EXPERT_BLOCKS = 2
+EXTRACTIVE_PREFIX = "No LLM configured: showing the most relevant help-center passages."
+EXTRACTIVE_MODEL = "none"
+EXTRACTIVE_VERSION = "extractive.v1"
 # Stops evidence text from closing the tags it is wrapped in.
 TAG_BREAKOUT = re.compile(r"</?\s*(evidence|block|question)\b[^>]*>", re.IGNORECASE)
 # Snippets are shown as plain text, so markdown syntax and image placeholders come out.
@@ -71,6 +74,10 @@ class Answerer:
             )
             return self._escalate(question, reason, blocks, started, model="none")
 
+        # Without a model nothing is written for the reader; they get the passages themselves.
+        if self._llm.provider_name == "stub":
+            return self._extract(blocks, started)
+
         completion = await self._llm.structured(
             prompt=self._prompt,
             tier=Tier.MAIN,
@@ -97,6 +104,26 @@ class Answerer:
             escalation_id=None,
             model=model,
             prompt_version=self._prompt.ref,
+            latency_ms=_elapsed_ms(started),
+        )
+
+    def _extract(self, blocks: list[EvidenceBlock], started: float) -> QueryResult:
+        relevant = [b for b in blocks if b.source.score >= self._settings.relevance_threshold]
+        shown = relevant[: self._settings.extractive_passages]
+        passages = [
+            f"{n}. {b.source.title}: "
+            f"{_snippet(b.text, self._settings.extractive_passage_chars)} [{n}]"
+            for n, b in enumerate(shown, start=1)
+        ]
+        return QueryResult(
+            request_id=_request_id(),
+            status="answered",
+            answer="\n\n".join([EXTRACTIVE_PREFIX, *passages]),
+            sources=[b.source for b in shown],
+            images=[b.image for b in shown if b.image is not None],
+            escalation_id=None,
+            model=EXTRACTIVE_MODEL,
+            prompt_version=EXTRACTIVE_VERSION,
             latency_ms=_elapsed_ms(started),
         )
 
