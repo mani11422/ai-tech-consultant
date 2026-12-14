@@ -24,3 +24,11 @@ class UnpricedModel(KnowledgeError):
 
 class PromptNotFound(KnowledgeError):
     pass
+
+
+class ArticleParseError(KnowledgeError):
+    pass
+
+
+class SourceUnavailable(KnowledgeError):
+    """robots.txt or the sitemap could not be read, so a crawl cannot start safely."""

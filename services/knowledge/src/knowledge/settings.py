@@ -35,6 +35,18 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 60.0
 
     sitemap_url: str = "https://support.brilliantdirectories.com/support/sitemap.xml"
+    article_path_pattern: str = r"^/support/solutions/articles/(\d+)(?:-[^/]*)?$"
+    crawl_user_agent: str = (
+        "ai-tech-consultant-ingest/0.1 (internal help-center index; honours robots.txt)"
+    )
+    crawl_concurrency: int = 3
+    crawl_delay_seconds: float = 1.0
+    crawl_timeout_seconds: float = 20.0
+    crawl_max_attempts: int = 3
+    crawl_backoff_base_seconds: float = 1.0
+    crawl_backoff_max_seconds: float = 30.0
+    image_context_chars: int = 200
+    ingest_db_path: Path = Path("../../data/knowledge/ingest.sqlite")
     max_image_descriptions: int = 100
     data_dir: Path = Path("../../data/knowledge")
     snapshot_dir: Path = Path("../../data/knowledge/snapshot")

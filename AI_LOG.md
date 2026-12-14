@@ -17,3 +17,11 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Assistant chose: one shared SQLite ledger so the daily cap is a single total across services (DESIGN.md explains the trade-off); retries in the wrapper with SDK retries off, so every attempt is recorded; the stub generates output from the request's JSON schema.
 - Assistant filled `config/pricing.json` from the Claude API reference's cached price table (2026-11-03). Needs human verification before real runs.
 - Checked: wrapper tests in all three services, including the real Anthropic SDK against a mocked HTTP transport (request shape, cache breakpoint, strict tool, 429 retry). No real API call was made.
+
+## 2026-12-14 P1A ingest
+
+- Human decided: scope of P1A (robots, sitemap, manifest, crawler, parser, CLI), crawl defaults (3 workers, 1s delay, 20s timeout, 3 attempts), test list.
+- Assistant checked robots.txt first: articles under `/support/solutions/` are allowed; search, tickets, login and `/helpdesk/` (except attachments) are not; no Crawl-delay.
+- Assistant chose: own RFC 9309 robots matcher because `urllib.robotparser` ignores the `*` and `$` wildcards the site uses; a global request pacer (1 request start per second) rather than a per-worker delay; hashing the parsed article rather than raw HTML because pages carry rotating banners; a `seq` column on `pages` to keep sitemap order; test fixtures trimmed to the article element plus one banner.
+- Found and fixed during the real run: images wrapped in `<strong>` produced `**![](...)**`.
+- Checked: 51 knowledge tests; real run `--limit 20` (20 stored, 0 failed, 79 images); a second run skipped the 20 unchanged pages.

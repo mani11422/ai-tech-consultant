@@ -9,12 +9,12 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 
 ## P1A Knowledge: ingest
 
-- [ ] Obey robots.txt
-- [ ] `sitemap.py`: sitemap and sitemap index, validated, deduped, article URLs only
-- [ ] `manifest.py`: page manifest in SQLite, diff against sitemap, removed pages deactivated
-- [ ] `crawler.py`: bounded concurrency, delay, retries with backoff, resumable, unchanged pages skipped
-- [ ] `parser.py`: article title, markdown body, images with context; articles stored in SQLite
-- [ ] CLI `python -m knowledge.ingest --limit N | --full | --resume` with a one-line run report
+- [x] Obey robots.txt
+- [x] `sitemap.py`: sitemap and sitemap index, validated, deduped, article URLs only
+- [x] `manifest.py`: page manifest in SQLite, diff against sitemap, removed pages deactivated
+- [x] `crawler.py`: bounded concurrency, delay, retries with backoff, resumable, unchanged pages skipped
+- [x] `parser.py`: article title, markdown body, images with context; articles stored in SQLite
+- [x] CLI `python -m knowledge.ingest --limit N | --full | --resume` with a one-line run report
 
 ## P1B Knowledge: index
 

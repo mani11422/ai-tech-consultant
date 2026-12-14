@@ -25,6 +25,7 @@
     "format": "node scripts/venv.mjs knowledge ruff format . && node scripts/venv.mjs scoping ruff format . && prettier --write .",
     "eval": "python evals/run.py",
     "smoke": "node scripts/smoke.mjs",
+    "ingest": "node --env-file-if-exists=.env scripts/venv.mjs knowledge python -m knowledge.ingest",
     "docker:up": "docker compose up --build"
   },
   "devDependencies": {
