@@ -52,7 +52,8 @@ The default `LLM_PROVIDER=stub` calls no model and costs nothing.
 
 ## More
 
-- [DESIGN.md](DESIGN.md): architecture, decisions, security, limitations and build notes
+- [DESIGN.md](DESIGN.md): architecture, decisions, security and limitations
+- [docs/build-notes.md](docs/build-notes.md): build notes
 - [EVALS.md](EVALS.md): what was measured and what was not
 - [docs/api/](docs/api/): contracts for [Knowledge](docs/api/knowledge.md), [Inbox](docs/api/inbox.md) and [Scoping](docs/api/scoping.md)
 - [PLAN.md](PLAN.md): status by phase. [docs/design-system.md](docs/design-system.md): UI rules

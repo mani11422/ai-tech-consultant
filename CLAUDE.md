@@ -46,4 +46,4 @@ Working rules for this repository. Read DESIGN.md for the architecture and PLAN.
 - Never invent eval numbers, prices or results. EVALS.md holds only numbers produced by `npm run eval`.
 - Do not claim something works without running it. Say what was run and what was not.
 - After each phase: run `npm run lint` and `npm run test`, report results, give the exact verify commands, then stop and wait.
-- Record notable AI-assisted decisions under "Build notes" in DESIGN.md. AI_LOG.md is written by hand; do not edit it.
+- Record notable AI-assisted decisions in docs/build-notes.md. AI_LOG.md is written by hand; do not edit it.

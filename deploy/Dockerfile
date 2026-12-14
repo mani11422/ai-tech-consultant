@@ -13,6 +13,8 @@ COPY web/package.json web/
 RUN npm ci
 COPY services/inbox services/inbox
 COPY web web
+COPY evals evals
+COPY services/scoping/transcripts services/scoping/transcripts
 ENV VITE_KNOWLEDGE_API_BASE=/api/knowledge \
     VITE_INBOX_API_BASE=/api/inbox \
     VITE_SCOPING_API_BASE=/api/scoping
@@ -49,6 +51,7 @@ COPY --from=node-build /src/services/inbox/package.json /app/services/inbox/pack
 COPY --from=node-build /src/services/inbox/dist /app/services/inbox/dist
 COPY services/inbox/data /app/services/inbox/data
 COPY --from=node-build /src/web/dist /app/web
+COPY services/scoping/transcripts /app/services/scoping/transcripts
 COPY prompts /app/prompts
 COPY config /app/config
 COPY deploy /app/deploy
@@ -69,6 +72,7 @@ ENV DATA_ROOT=/tmp/data \
     INBOX_PRICING_PATH=/app/config/pricing.json \
     INBOX_KNOWLEDGE_URL=http://127.0.0.1:8001 \
     SCOPING_DATA_DIR=/tmp/data/scoping \
+    SCOPING_TRANSCRIPTS_DIR=/app/services/scoping/transcripts \
     SCOPING_PROMPTS_DIR=/app/prompts/scoping \
     SCOPING_PRICING_PATH=/app/config/pricing.json \
     SCOPING_KNOWLEDGE_URL=http://127.0.0.1:8001
