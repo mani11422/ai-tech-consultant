@@ -82,4 +82,3 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Assistant chose: `npm run setup` creates `.env` from the example; loopback calls without `X-Forwarded-For` skip the Knowledge rate limit; the proposal is rendered by a small headings-and-lists renderer rather than a Markdown library; the Evals screen reads `evals/summary.json` at build or dev-server time.
 - Checked: web lint, 49 tests and build; 90 Knowledge tests; `npm run setup` and `npm run dev` from a clean clone (on D:, web moved to port 5174); the scoping client's schemas against the live stub service.
 - Not checked: the Scopes and Evals screens in a real browser; a real model; the follow-up flow by hand.
-
