@@ -6,10 +6,12 @@ import { createHealthClient, type HealthClient } from './health';
 import type { Transport } from './http';
 import { createInboxClient, type InboxClient } from './inbox';
 import { createKnowledgeClient, type KnowledgeClient } from './knowledge';
+import { createScopingClient, type ScopingClient } from './scoping';
 
 export interface Api {
   knowledge: KnowledgeClient;
   inbox: InboxClient;
+  scoping: ScopingClient;
   health: Record<ServiceName, HealthClient>;
 }
 
@@ -23,6 +25,10 @@ export function createApi(transport: Transport): Api {
   return {
     knowledge: createKnowledgeClient(endpoint('knowledge', timing.requestTimeoutMs)),
     inbox: createInboxClient(endpoint('inbox', timing.requestTimeoutMs)),
+    scoping: createScopingClient(
+      endpoint('scoping', timing.requestTimeoutMs),
+      endpoint('scoping', timing.pipelineTimeoutMs),
+    ),
     health: {
       knowledge: createHealthClient(endpoint('knowledge', timing.healthTimeoutMs)),
       inbox: createHealthClient(endpoint('inbox', timing.healthTimeoutMs)),

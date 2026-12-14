@@ -12,7 +12,7 @@ import { EmailPane } from './EmailPane';
 import styles from './InboxView.module.css';
 import { categoryLabels, filters, parseFilter, statusLabels, type InboxFilter } from './labels';
 import { useEmail, useEmails } from './queries';
-import { useReviewer } from './useReviewer';
+import { useReviewer } from '../../ui/useReviewer';
 
 function describeResult(id: string, result: ReviewResult): string {
   const parts = [`${id}: ${statusLabels[result.status]}.`];

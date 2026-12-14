@@ -35,7 +35,6 @@ describe('App shell', () => {
     });
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Scopes');
     expect(screen.getByRole('link', { name: 'Scopes' }).getAttribute('aria-current')).toBe('page');
-    expect(screen.getByText(/Scopes is not built yet/)).toBeTruthy();
   });
 
   it('shows one health dot per service with its state in text', async () => {

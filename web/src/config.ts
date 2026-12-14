@@ -29,6 +29,8 @@ export const timing = {
   // Health is checked often, so a slow service should read as down rather than hang the dot.
   healthTimeoutMs: 4_000,
   requestTimeoutMs: 60_000,
+  // Submitting a meeting runs every scoping agent; the contract asks for at least five minutes.
+  pipelineTimeoutMs: 300_000,
   clockTickMs: 60_000,
 } as const;
 

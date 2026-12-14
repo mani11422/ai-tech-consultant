@@ -75,3 +75,11 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Placeholder, not a real price: INR 1,500 per hour.
 - Checked: 26 scoping tests; live stub run of both services on meetings A and C (10 then 14 requirements, all quotes verified, 409 before approval).
 - Not checked: any real model output (extraction quality, matching, estimates against `scope_reference.json`); the web UI against this service.
+
+## 2026-12-14 PW-3 Scopes and Evals screens, local demo
+
+- Human decided: no deployment, the demo runs on localhost; the screens, tabs and gating; mocks seeded from the transcripts and the reference scope.
+- Assistant chose: `npm run setup` creates `.env` from the example; loopback calls without `X-Forwarded-For` skip the Knowledge rate limit; the proposal is rendered by a small headings-and-lists renderer rather than a Markdown library; the Evals screen reads `evals/summary.json` at build or dev-server time.
+- Checked: web lint, 49 tests and build; 90 Knowledge tests; `npm run setup` and `npm run dev` from a clean clone (on D:, web moved to port 5174); the scoping client's schemas against the live stub service.
+- Not checked: the Scopes and Evals screens in a real browser; a real model; the follow-up flow by hand.
+

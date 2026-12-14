@@ -1,9 +1,10 @@
 import type { Transport } from '../api/http';
 import { passcodeHeader } from '../api/passcode';
 import type { ApiBases } from '../config';
-import { json, problem, type MockService } from './http';
+import { problem, type MockService } from './http';
 import { createInboxMock } from './inbox';
 import { createKnowledgeMock } from './knowledge';
+import { createScopingMock } from './scoping';
 
 interface MockOptions {
   bases: ApiBases;
@@ -18,10 +19,7 @@ export function createMockTransport(options: MockOptions): Transport {
   const services: Record<keyof ApiBases, MockService> = {
     knowledge: createKnowledgeMock(),
     inbox: createInboxMock(),
-    scoping: ({ path }) =>
-      path === '/health'
-        ? json(200, { status: 'ok', service: 'scoping' })
-        : problem(404, 'NotFound', `No mock for scoping ${path}.`),
+    scoping: createScopingMock(),
   };
 
   return async (url, init) => {

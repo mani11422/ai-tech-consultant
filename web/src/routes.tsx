@@ -5,7 +5,10 @@ import { AskView } from './workspaces/knowledge/AskView';
 import { InboxView } from './workspaces/inbox/InboxView';
 import { EscalationsView } from './workspaces/knowledge/EscalationsView';
 import { KnowledgeLayout } from './workspaces/knowledge/KnowledgeLayout';
-import { NotBuilt, NotFound } from './workspaces/NotBuilt';
+import { EvalsView } from './workspaces/evals/EvalsView';
+import { NotFound } from './workspaces/NotFound';
+import { ProjectList } from './workspaces/scopes/ProjectList';
+import { ProjectView } from './workspaces/scopes/ProjectView';
 
 const handle = (title: string): RouteHandle => ({ title });
 
@@ -32,8 +35,16 @@ export const routes: RouteObject[] = [
           { path: ':id', element: <InboxView /> },
         ],
       },
-      { path: 'scopes', element: <NotBuilt name="Scopes" phase="P3" />, handle: handle('Scopes') },
-      { path: 'evals', element: <NotBuilt name="Evals" phase="P4" />, handle: handle('Evals') },
+      {
+        path: 'scopes',
+        handle: handle('Scopes'),
+        children: [
+          { index: true, element: <ProjectList /> },
+          { path: ':projectId', element: <ProjectView /> },
+          { path: ':projectId/:tab', element: <ProjectView /> },
+        ],
+      },
+      { path: 'evals', element: <EvalsView />, handle: handle('Evals') },
       { path: '*', element: <NotFound />, handle: handle('Not found') },
     ],
   },
