@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "notes": "Reference scope for services/scoping/transcripts/meeting_{a,b,c}.md. Hours are reference estimates written with the transcripts, not measured outcomes. type: explicit = stated in the meeting; inferred = needed to deliver what was stated but not said. status: in_scope | deferred | excluded.",
+  "meetings": {
+    "meeting_a": {
+      "project_id": "P-001",
+      "client": "Pune Tuition Finder",
+      "date": "2026-11-24",
+      "budget": {"min_inr": 150000, "max_inr": 250000, "gst": "excluded"},
+      "deadline": {"target": "2027-02-28", "acceptable_until": "2027-03-07", "note": "Before March-April admissions season; April is too late."},
+      "facts": [
+        {"id": "A-F1", "description": "About 1,200 listings in total, of which about 400 are paid. The '400 tutors' figure given early in the call was corrected later."},
+        {"id": "A-F2", "description": "About 80% of traffic is mobile."},
+        {"id": "A-F3", "description": "Most leads come via WhatsApp; the contact form gets about 5 a week, half spam."}
+      ],
+      "requirements": [
+        {"id": "A-R01", "description": "Tune existing search settings: increase results per page and narrow the default location radius.", "type": "explicit", "status": "in_scope", "solvable_by_settings": true},
+        {"id": "A-R02", "description": "Make locality a required field on tutor signup.", "type": "explicit", "status": "in_scope", "solvable_by_settings": true},
+        {"id": "A-R03", "description": "Subject filter in search.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R04", "description": "Board filter: CBSE, ICSE, State Board, IB, IGCSE, NIOS.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R05", "description": "Mode filter, multi-select: online, at student's home, at tutor's place.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R06", "description": "Area filter from a fixed list of 30-40 Pune localities; tutors pick up to 3; online tutors appear regardless of area.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R07", "description": "Class level filter with four ranges: 1-5, 6-8, 9-10, 11-12. No JEE/NEET filter.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R08", "description": "Fees filter: tutor fees optional, shown as a range; tutors without fees are excluded when a parent filters by fees. Initially rejected by Rahul, reinstated later in the call.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R09", "description": "Search result cards show subjects as tags, area, and star rating with count.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R10", "description": "Mobile filters usable via a filter button that opens a panel.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R11", "description": "Shorter mobile tutor profile layout with contact near the top.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R12", "description": "Sticky Call and WhatsApp bar on mobile profiles, shown only for paid plans (same rule as phone visibility).", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R13", "description": "Compare up to 3 tutors side by side, swipe view on mobile.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R14", "description": "'Smart Match' guided questionnaire (class, board, subject, area, mode) that returns matching tutors. Clarified from the vague 'add AI' ask; not to be marketed as AI.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R15", "description": "Page speed: enable image compression and resize existing large images.", "type": "explicit", "status": "in_scope", "solvable_by_settings": true},
+        {"id": "A-R16", "description": "Assisted data cleanup for ~400 paid tutors: agency does a first pass from descriptions, client team checks.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R17", "description": "Email campaign asking ~800 free tutors to fill in the new fields themselves.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R18", "description": "Build on staging; client checks before anything goes live; settings changes announced before they are made.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R19", "description": "Send the client a list of the settings changes and where they live in the admin.", "type": "explicit", "status": "in_scope", "solvable_by_settings": true},
+        {"id": "A-R20", "description": "Add the new fields (board, mode, class level, areas, fees) to the tutor signup and profile edit forms.", "type": "inferred", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R21", "description": "FAQ page covering common parent and tutor questions, as the stated alternative to a chatbot.", "type": "inferred", "status": "in_scope", "solvable_by_settings": true},
+        {"id": "A-R22", "description": "Delivery in phases: settings first (early December), then filters and cards, then mobile, then compare and Smart Match.", "type": "explicit", "status": "in_scope", "solvable_by_settings": false},
+        {"id": "A-R23", "description": "AI profile writer that turns tutors' rough notes into an editable profile.", "type": "explicit", "status": "deferred", "solvable_by_settings": false},
+        {"id": "A-R24", "description": "Chatbot.", "type": "explicit", "status": "excluded", "solvable_by_settings": false},
+        {"id": "A-R25", "description": "Marathi version of the site.", "type": "explicit", "status": "excluded", "solvable_by_settings": false}
+      ],
+      "open_questions": [
+        "Whether compare stays in the first release if budget is tight.",
+        "Final list of localities (client to send by Wednesday).",
+        "Confirm board list and class ranges."
+      ],
+      "estimates": [
+        {"deliverable": "Search settings and required locality field", "requirements": ["A-R01", "A-R02", "A-R19"], "low": 1, "likely": 2, "high": 3, "reason": "Admin settings and one form field, plus a short note to the client."},
+        {"deliverable": "New profile fields on signup and edit forms", "requirements": ["A-R20"], "low": 4, "likely": 6, "high": 10, "reason": "Five fields with fixed option lists and a max-3 rule on areas."},
+        {"deliverable": "Search filters", "requirements": ["A-R03", "A-R04", "A-R05", "A-R06", "A-R07", "A-R08"], "low": 10, "likely": 16, "high": 24, "reason": "Six filters; online-ignores-area and fees-excludes-blank rules need custom logic."},
+        {"deliverable": "Search result card redesign", "requirements": ["A-R09"], "low": 6, "likely": 10, "high": 14, "reason": "Template change to pull tags, area and rating onto the card, desktop and mobile."},
+        {"deliverable": "Mobile filter panel", "requirements": ["A-R10"], "low": 6, "likely": 10, "high": 16, "reason": "Replaces bottom-of-page filters with a slide-out panel; needs testing on several phones."},
+        {"deliverable": "Mobile profile layout and sticky contact bar", "requirements": ["A-R11", "A-R12"], "low": 8, "likely": 12, "high": 18, "reason": "Layout reorder plus a plan-gated sticky bar with call and WhatsApp links."},
+        {"deliverable": "Compare tutors", "requirements": ["A-R13"], "low": 16, "likely": 24, "high": 36, "reason": "Custom feature with selection state and a swipe view for mobile."},
+        {"deliverable": "Smart Match questionnaire", "requirements": ["A-R14"], "low": 16, "likely": 24, "high": 36, "reason": "Multi-step form that maps answers onto the new filters and shows results."},
+        {"deliverable": "Page speed and image cleanup", "requirements": ["A-R15"], "low": 3, "likely": 5, "high": 8, "reason": "Compression setting plus a bulk resize of existing uploads."},
+        {"deliverable": "Data cleanup for paid tutors", "requirements": ["A-R16"], "low": 12, "likely": 20, "high": 30, "reason": "About 400 profiles read and tagged from free-text descriptions, then client review."},
+        {"deliverable": "Free tutor update campaign", "requirements": ["A-R17"], "low": 2, "likely": 4, "high": 6, "reason": "One email template and a send to about 800 members, plus a reminder."},
+        {"deliverable": "FAQ page", "requirements": ["A-R21"], "low": 1, "likely": 2, "high": 4, "reason": "Built-in page; content comes from the client."},
+        {"deliverable": "Staging, QA and go-live", "requirements": ["A-R18", "A-R22"], "low": 8, "likely": 12, "high": 18, "reason": "Staging copy, phased releases, regression checks on signup and search."},
+        {"deliverable": "Project management and client reviews", "requirements": [], "low": 8, "likely": 12, "high": 16, "reason": "Weekly check-ins over roughly three months and staging sign-offs."}
+      ]
+    },
+    "meeting_b": {
+      "project_id": "P-002",
+      "client": "Indore Shaadi Vendors",
+      "date": "2026-11-26",
+      "budget": {"min_inr": null, "max_inr": null, "note": "Not stated; client asked for an estimate after the gateway check."},
+      "deadline": {"target": "2027-04-01", "note": "Before April-May vendor renewals."},
+      "facts": [
+        {"id": "B-F1", "description": "Plans: Silver Rs 3,000/year, Gold Rs 7,500/year, currently paid through PayPal."},
+        {"id": "B-F2", "description": "About 60 manual UPI activations last month, handled by Pallavi."},
+        {"id": "B-F3", "description": "Two or three overseas vendors (e.g. Dubai)."}
+      ],
+      "requirements": [
+        {"id": "B-R01", "description": "Replace PayPal with Razorpay for plan purchases: UPI, cards, netbanking.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R02", "description": "Auto-renewal through Razorpay if mandates can drive Brilliant Directories renewals; otherwise reminder with pay link.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R03", "description": "Keep PayPal for overseas vendors if the platform allows two gateways without confusing checkout.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R04", "description": "Optional business name and GSTIN fields at checkout, carried onto the invoice.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R05", "description": "Plans page shows price as '+ GST' clearly; full breakdown shown before the pay step. Client first wanted GST-inclusive prices, then chose '+ GST'.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R06", "description": "Coupon codes on membership plans, creatable by the client.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R07", "description": "Two-year plan option at a small discount.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R08", "description": "GST tax invoice: client GSTIN, SAC code, CGST+SGST for Madhya Pradesh vendors, IGST otherwise, continuous per-FY numbering (ISV/26-27/001).", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R09", "description": "On payment success: vendor gets email and WhatsApp confirmation with invoice.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R10", "description": "On payment success: Sanjay and Pallavi are notified (email or WhatsApp).", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R11", "description": "On payment failure: Pallavi is notified.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R12", "description": "Renewal reminders at 30 days, 7 days, on expiry day and 3 days after, by email and WhatsApp, with a pay link.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R13", "description": "7-day grace after expiry, then hide the listing; never delete; photos and reviews return on payment.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R14", "description": "Short screen-recorded guide for refunding a payment and adjusting the plan.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R15", "description": "Draft WhatsApp message templates with the client for Meta approval.", "type": "explicit", "status": "in_scope"},
+        {"id": "B-R16", "description": "Capture vendor state at checkout so the invoice can choose CGST+SGST or IGST.", "type": "inferred", "status": "in_scope"},
+        {"id": "B-R17", "description": "If Razorpay is not native: webhook-driven plan activation that is safe against duplicate or out-of-order events.", "type": "inferred", "status": "in_scope"},
+        {"id": "B-R18", "description": "Transition plan for vendors currently on PayPal or mid-term, so existing renewals are not lost at cutover.", "type": "inferred", "status": "in_scope"},
+        {"id": "B-R19", "description": "Payment reconciliation view or export for accounts, replacing manual UPI screenshot matching.", "type": "inferred", "status": "in_scope"}
+      ],
+      "external_dependencies": [
+        {"id": "B-D1", "description": "Razorpay account in the directory firm's name with KYC completed (client; about a week).", "owner": "client"},
+        {"id": "B-D2", "description": "WhatsApp Business API account through a provider, plus Meta-approved templates (client; days to two weeks).", "owner": "client"},
+        {"id": "B-D3", "description": "Client's CA to confirm invoice format and numbering.", "owner": "client"}
+      ],
+      "open_questions": [
+        "Is Razorpay supported natively by Brilliant Directories, or does it need a custom integration?",
+        "Can Razorpay subscriptions or e-mandates drive Brilliant Directories membership renewals?",
+        "Can Brilliant Directories run two active gateways for memberships?",
+        "GST invoice: platform's own, Razorpay invoices, or custom?",
+        "Are coupons supported on membership plans?",
+        "How do reviews behave when a plan expires and is later renewed?"
+      ],
+      "estimates_assumption": "Razorpay needs a custom integration and auto-renewal is attempted. If Razorpay is native, the integration item drops to roughly 4/6/10.",
+      "estimates": [
+        {"deliverable": "Gateway feasibility check", "requirements": ["B-R01", "B-R02", "B-R03"], "low": 3, "likely": 4, "high": 6, "reason": "Answers the open platform questions before anything is built."},
+        {"deliverable": "Razorpay integration and plan activation", "requirements": ["B-R01", "B-R17"], "low": 16, "likely": 28, "high": 44, "reason": "Custom payment flow with webhook activation and failure handling."},
+        {"deliverable": "Auto-renewal via mandates", "requirements": ["B-R02"], "low": 12, "likely": 20, "high": 32, "reason": "Depends on mandate support; RBI rules add authentication steps to test."},
+        {"deliverable": "PayPal kept for overseas vendors", "requirements": ["B-R03"], "low": 3, "likely": 6, "high": 10, "reason": "Gateway choice at checkout and renewal routing per vendor."},
+        {"deliverable": "Checkout fields and GST display", "requirements": ["B-R04", "B-R05", "B-R16"], "low": 4, "likely": 6, "high": 9, "reason": "Three optional fields and price display changes on two pages."},
+        {"deliverable": "Coupons and two-year plan", "requirements": ["B-R06", "B-R07"], "low": 1, "likely": 2, "high": 4, "reason": "Expected to be settings, but coupon amount must reach the gateway and invoice."},
+        {"deliverable": "GST invoice", "requirements": ["B-R08"], "low": 10, "likely": 16, "high": 26, "reason": "Tax split by state and FY numbering are likely not built in."},
+        {"deliverable": "Payment notifications", "requirements": ["B-R09", "B-R10", "B-R11", "B-R15"], "low": 8, "likely": 12, "high": 18, "reason": "Email plus WhatsApp provider integration for success and failure events."},
+        {"deliverable": "Renewal reminders and grace period", "requirements": ["B-R12", "B-R13"], "low": 6, "likely": 10, "high": 16, "reason": "Four scheduled reminders on two channels plus expiry handling."},
+        {"deliverable": "Cutover from PayPal and reconciliation export", "requirements": ["B-R18", "B-R19"], "low": 4, "likely": 8, "high": 12, "reason": "Migrating active vendors and giving accounts one place to match payments."},
+        {"deliverable": "Refund guide video", "requirements": ["B-R14"], "low": 1, "likely": 2, "high": 3, "reason": "One short recording once the flow is live."},
+        {"deliverable": "Testing, staging and go-live", "requirements": [], "low": 8, "likely": 12, "high": 18, "reason": "Live-mode payment tests across UPI, cards and netbanking."},
+        {"deliverable": "Project management", "requirements": [], "low": 6, "likely": 10, "high": 14, "reason": "Coordination with two external providers and the client's CA."}
+      ]
+    },
+    "meeting_c": {
+      "project_id": "P-001",
+      "follows": "meeting_a",
+      "date": "2026-12-01",
+      "changes": {
+        "added": [
+          {"id": "C-ADD-1", "description": "Language of teaching filter, multi-select: Marathi, English, Hindi. Adds a column to the paid-tutor cleanup and the free-tutor email."}
+        ],
+        "removed": [
+          {"id": "C-REM-1", "ref": "A-R13", "description": "Compare tutors dropped: budget, and low use on the site that inspired it."}
+        ],
+        "modified": [
+          {"id": "C-MOD-1", "ref": "deadline", "description": "Deadline moves from end of February (first week of March acceptable) to 15 February 2027 for all parent-facing items including Smart Match, ahead of the Pune School Fair on 21-22 February. Tutor-side items, such as the free-tutor email, can follow.", "from": "2027-02-28", "to": "2027-02-15"},
+          {"id": "C-MOD-2", "ref": "A-R08", "description": "Fees filter changes from free-text ranges to fixed brackets (under 300, 300-600, 600-1,000, above 1,000 per hour); tutors pick up to two."},
+          {"id": "C-MOD-3", "ref": "A-R06", "description": "Area list confirmed at 34 localities; PCMC dropped from the 35 sent."},
+          {"id": "C-MOD-4", "ref": "A-R18", "description": "Client staging feedback within two working days; Sneha signs off; scope frozen after this meeting."}
+        ],
+        "out_of_scope": [
+          {"id": "C-OOS-1", "description": "Native Android app for tutors on the Play Store. Separate project; cannot fit the 15 February date."}
+        ],
+        "deferred": [
+          {"id": "C-DEF-1", "description": "Weekly profile-view summary to paid tutors by email or WhatsApp; to discuss in March."}
+        ],
+        "unchanged": [
+          {"ref": "A-R23", "description": "AI profile writer stays in phase two."},
+          {"ref": "A-R01", "description": "Search settings changes already made; client reports fewer 'no results' complaints."}
+        ]
+      }
+    }
+  }
+}
