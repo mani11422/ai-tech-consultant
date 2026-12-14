@@ -2,83 +2,145 @@
 
 ## Purpose
 
-An internal tool for a small SaaS company with three jobs:
+An internal tool for a small software company with three jobs:
 
-1. **Knowledge Brain** answers product questions from the Brilliant Directories help center, including what its screenshots show, with citations. When it cannot answer with confidence it escalates to a human.
-2. **Inbox Agent** drafts replies to customer email using the Knowledge Brain. A human reviews every draft until a category earns autonomy through a streak of unedited approvals.
-3. **Meeting to Scope** turns client meeting transcripts into requirements, feasibility notes, scope, estimates and a proposal. Follow-up meetings are diffed against the approved baseline. Every stage is gated by human approval.
+1. **Knowledge** answers product questions from the Brilliant Directories help center, with citations. When the evidence is weak it escalates to a person.
+2. **Inbox** drafts replies to customer email using Knowledge. A person reviews every draft until a category earns autonomy through a streak of unedited approvals.
+3. **Scoping** turns client meeting transcripts into requirements, feasibility notes, a scope, estimates and a proposal. A follow-up meeting is compared with the approved baseline. A person approves each version before it can be sent or built on.
 
-## Services
+The common thread: the model proposes, code checks what can be checked, and a person decides what goes to a customer.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Browser] --> W[web<br/>React, :5173]
+    W --> K[knowledge<br/>FastAPI, :8001]
+    W --> I[inbox<br/>Express, :8002]
+    W --> S[scoping<br/>FastAPI, :8003]
+    I -- "POST /v1/query" --> K
+    S -- "POST /v1/query" --> K
+    H[Help center site] -- "npm run ingest" --> KI[(ingest.sqlite<br/>index.sqlite)]
+    KI --> K
+    K --- KE[(escalations.sqlite)]
+    I --- ID[(inbox.sqlite<br/>with outbox)]
+    S --- SD[(scoping.sqlite<br/>outbox files)]
+    K & I & S --- L[(llm_ledger.sqlite)]
+    K & I & S -. "when LLM_PROVIDER=anthropic" .-> A[Anthropic API]
+```
 
 | Service   | Stack                   | Port | Owns                                                       |
 | --------- | ----------------------- | ---- | ---------------------------------------------------------- |
-| knowledge | Python, FastAPI         | 8001 | crawl, index (SQLite + numpy), answers, escalations        |
-| inbox     | TypeScript, Express     | 8002 | classification, drafts, review queue, autonomy, feedback   |
-| scoping   | Python, FastAPI         | 8003 | scoping agents, projects, baselines, diffs                 |
+| knowledge | Python, FastAPI         | 8001 | crawl, index, answers, escalations, expert answers         |
+| inbox     | TypeScript, Express     | 8002 | classification, drafts, review, autonomy, audit, outbox    |
+| scoping   | Python, FastAPI         | 8003 | projects, meetings, scope versions, approval, outbox       |
 | web       | React, Vite, TypeScript | 5173 | one app with Knowledge, Inbox, Scopes and Evals workspaces |
 
-Inbox and Scoping call Knowledge over HTTP only. Each keeps its own small typed client and its own copy of the response types. This keeps the services independently deployable and keeps the contract visible: if Knowledge changes a response, the clients fail their tests rather than silently compiling.
+Inbox and Scoping reach Knowledge over HTTP only. Each keeps its own small typed client and its own copy of the response types, and no code is shared between services. The cost is some repetition. The gain is that the contracts in [docs/api/](docs/api/) are the only coupling, and a changed response fails a client's validation instead of compiling silently.
 
-Each service has one settings object, one LLM client wrapper, one place that maps domain errors to HTTP status, and its own prompts under `prompts/<service>/`.
+Each service has one settings object, one LLM client wrapper, one place that maps domain errors to HTTP status, and its own prompts.
 
 ## Data
 
-| Data                                                     | Where (dev)       | Where (prod)                                     | Lifetime              |
-| -------------------------------------------------------- | ----------------- | ------------------------------------------------ | --------------------- |
-| Knowledge snapshot (SQLite, vectors, image descriptions) | `data/knowledge/` | `/app/deploy/data/knowledge` (in image, Git LFS) | rebuilt by ingest     |
-| Escalations, reviews, autonomy state, scope versions     | `data/<service>/` | `/tmp/data/<service>`                            | lost on Space restart |
-| LLM call records and spend ledger                        | `data/<service>/` | `/tmp/data/<service>`                            | lost on Space restart |
+| Data                             | Where                               | Notes                                         |
+| -------------------------------- | ----------------------------------- | --------------------------------------------- |
+| Crawled articles                 | `data/knowledge/ingest.sqlite`      | built by `npm run ingest`; not in git         |
+| Chunks, keyword index, vectors   | `data/knowledge/index.sqlite`       | built by `npm run index`; not in git          |
+| Escalations and expert answers   | `data/knowledge/escalations.sqlite` | runtime state                                 |
+| Emails, drafts, reviews, streaks | `data/inbox/inbox.sqlite`           | seeded from `services/inbox/data/emails.json` |
+| Projects, meetings, versions     | `data/scoping/scoping.sqlite`       | seeded from `services/scoping/transcripts/`   |
+| LLM call records and spend       | `data/llm_ledger.sqlite`            | shared by all three services                  |
 
-The Space disk is not persistent, so the expensive part (the crawled and indexed help center) is built offline and shipped inside the image. Runtime state is cheap and is re-seeded on startup so the demo never opens empty.
+"Sending" writes to an outbox. Nothing emails anyone.
 
-## Deployment
+## Knowledge: retrieval and answers
 
-Target: one Hugging Face Docker Space. One container, one public port (7860).
+**Local embeddings.** `BAAI/bge-small-en-v1.5` through fastembed (ONNX, CPU). Indexing and querying cost nothing and work without an API key, and help-center text is not sent to a third party to be embedded. The price is a slower first index on a laptop.
 
-```
-browser ──> :7860 Caddy ──┬── /               static web build
-                          ├── /api/knowledge  127.0.0.1:8001
-                          ├── /api/inbox      127.0.0.1:8002
-                          └── /api/scoping    127.0.0.1:8003
-```
+**Chunks follow headings.** A section is kept whole up to 500 estimated tokens (4 characters per token), short neighbours are merged up to 350, and long sections split at natural boundaries: a lead-in stays with its list or table, and table rows repeat the header. A fixed 500-token chunker exists for comparison. On the current eval set, section chunks found the right article in the top 5 more often than fixed ones ([EVALS.md](EVALS.md)).
 
-- `deploy/Dockerfile` is multi-stage: Node builds the web app and the inbox service; the runtime stage is `python:3.12-slim` with the Node binary and Caddy copied in, and one venv per Python service.
-- `deploy/entrypoint.py` prepares `/tmp/data`, runs seeds, then hands over to honcho, which runs the three services and Caddy from `deploy/Procfile`. If any process exits, honcho stops the rest and the container exits, so the Space restarts it instead of serving a half-working app.
-- The container runs as user 1000 (Space requirement). Secrets are Space secrets exposed as env vars.
-- Caddy strips the `/api/<service>` prefix, so services serve the same routes in dev and prod. The browser talks to one origin in prod, so CORS is only enabled in dev (`CORS_ORIGINS`).
-- The web app reads API base URLs from `VITE_*_API_BASE` at build time: `http://localhost:800x` in dev, `/api/<service>` in the image.
-- `docker-compose.yml` runs the same image locally on :7860.
-- HF builds from a `Dockerfile` at the Space repo root, and its README needs Space front matter. The deploy script (P5) assembles that bundle; this repo keeps the Dockerfile in `deploy/`.
+**SQLite for vectors and keywords, numpy for search.** The help center is about 1,560 articles and a few thousand chunks, so brute-force cosine search over 384-dimension vectors takes milliseconds. A vector database would add a dependency and a second store to keep consistent with the keyword index. With vectors, chunks and the FTS5 table in one file, an article changes in one transaction and cannot be cited from one index after leaving the other. Revisit at a few hundred thousand chunks.
 
-## Public demo safety
+**Weighted reciprocal rank fusion.** The top 20 vector hits and the top 20 FTS5 BM25 hits are fused with `k=60`, vector weighted 2 and keyword 1. Early queries showed keyword search thrown off by numbers matching numbered steps, so digits are dropped from keyword queries and vectors count for more, while keywords still lift exact interface terms. Honest result: on the eval set hybrid did not beat vector search alone. It stays the default for now and needs a larger set to settle.
 
-- `DEMO_PASSCODE`: the web app asks for it once and sends it as the `X-Demo-Passcode` header; every mutating endpoint requires it and answers 401 without it. Unset means no gate (local dev). The web app keeps the passcode in `sessionStorage`, so it lasts for one browser tab.
-- Per-IP rate limit on endpoints that call the LLM (`LLM_RATE_LIMIT_PER_MINUTE`). Behind Caddy and the HF proxy the client IP comes from `X-Forwarded-For`; only the proxy hops we control are trusted.
-- Daily spend cap (`DAILY_LLM_SPEND_CAP_USD`, default $2) computed from recorded token usage and `config/pricing.json`. A model with no price configured is refused rather than treated as free.
+**Incremental indexing.** The indexer reads the crawl database without writing, so it can run during a crawl. It re-embeds only chunks whose text changed and removes chunks of articles that are gone. A change of chunking settings or embedding model rebuilds everything. A daily refresh exists and is off by default.
 
-## LLM usage and budget
+**Images.** The FAST model can describe screenshots into a fixed structure, cached by image hash, capped at 100, and indexed as separate chunks. It has not been run on a real model, so no screenshots are searchable yet.
 
-Total API spend for the project must stay under $5, so cost is designed in rather than watched.
+**Threshold, then escalation.** If the best cosine similarity is below 0.70, no model is called and the question becomes an escalation for an expert. The threshold is on similarity because fused rank scores are not comparable between questions. It was chosen from a handful of on-topic and off-topic questions; the eval results for it are in EVALS.md. An answer the model marks insufficient, or one that cites nothing, also escalates. An expert's answer is reused for later questions only if they marked it as generally applicable.
 
-- **Providers.** `LLM_PROVIDER=stub|anthropic`. The stub generates deterministic, schema-valid output from the requested schema, with every string marked `[stub]`. Every service, endpoint, screen and test works on it; switching to real calls is an `.env` change. Eval runners refuse to run on the stub because its scores would mean nothing.
-- **Two tiers.** `LLM_MODEL_MAIN` (`claude-sonnet-5-5`) for answers, drafts and scope documents, where quality is the product. `LLM_MODEL_FAST` (`claude-haiku-5-5`) for classification, image descriptions and eval judging. Opus is not used.
-- **Caching.** Each prompt version's system text and tool schema form a stable prefix with a cache breakpoint; untrusted per-call data comes after it.
-- **Caps.** Image descriptions are capped at `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS` (100). Retries are capped at 3 attempts and recorded, so a retry storm shows up in spend.
-- **One ledger.** All three services write call records to one SQLite file (`LLM_LEDGER_PATH`) with an identical `llm_calls` table, and each checks today's total across all services before calling. This is the one piece of state the services share. It is a data contract, not shared code; it exists so the cap is a true total rather than three separate caps.
-- **Limits of the cap.** It is daily, and in production the ledger lives in `/tmp`, so a Space restart resets it. It does not enforce the lifetime $5. Set a spend limit on the Anthropic account as the hard backstop.
+**Citations are mapped in code.** The model sees numbered evidence blocks and returns the numbers it used. Code drops unknown numbers, renumbers the rest and attaches the real title and URL. The model never writes a URL, so it cannot invent one.
 
-## Retrieval
+**Without a model**, Knowledge returns the matching passages themselves, says that no LLM is configured, and writes nothing of its own.
 
-- **Chunks.** The default `sections` strategy splits on headings and keeps a section whole when it fits in 500 estimated tokens (4 characters per token). Short neighbouring sections are merged up to 350 tokens. Long sections are split on natural boundaries: a heading stays with what follows, a lead-in ("To change the logo:") stays with its numbered list or table, tables split by rows with the header repeated, then list items, then sentences. Only pieces of a long section carry a 60-token overlap. A `fixed` 500-token strategy exists for comparison in evals. Each chunk's id is a hash of article id, section path and position, so re-chunking an unchanged section gives the same id.
-- **Vectors in SQLite, searched with numpy, instead of Chroma.** The help center is about 1,560 articles and a few thousand chunks. At 384 dimensions that is a few MB of float32, and a brute-force cosine search over it (one matrix-vector product) takes milliseconds. A vector database adds a dependency, its own on-disk format and a second store to keep consistent with the keyword index, without any benefit at this size. With vectors in the same SQLite file as the chunks and the FTS5 table, an article's chunks, vectors and keyword rows change in one transaction, so a removed article can never be cited from one index while gone from the other. The snapshot is one file. Revisit if the corpus grows past roughly a few hundred thousand chunks.
-- **Embeddings.** `BAAI/bge-small-en-v1.5` through fastembed (ONNX, CPU, no API cost). Queries get the bge retrieval instruction; passages do not.
-- **Search.** Keyword search is FTS5 BM25 over the chunk text with its title and section path. Hybrid takes the vector top 20 and the keyword top 20 and fuses them with reciprocal rank fusion (`k=60`). Every hit records which retriever found it and at what rank.
-- **Incremental indexing.** The indexer reads the crawl database read-only, so it runs while a crawl is writing. It compares each article's content hash with what it last indexed, re-embeds only chunks whose text changed, deletes chunks that disappeared, and deletes every chunk of an article that is no longer active. A change to the chunking settings or embedding model triggers a full rebuild.
-- **Images.** Screenshots are described by the FAST model into a fixed structure (summary, UI labels, fields or settings, steps shown, uncertainty), cached by the hash of the image bytes, and indexed as their own chunk linked to the article and the image URL. Images in articles with more numbered steps and settings words go first, up to `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS`. On the stub provider nothing is described or indexed, because placeholder text would pollute search; the command reports how many are pending.
+## Inbox: drafting, review and autonomy
 
-## Open decisions
+The pipeline is: classify (FAST), ask Knowledge up to three product questions, draft (MAIN), then check in code.
 
-- Whether autonomy thresholds are per category or per sender domain. Decide in P2.
+**Checks do not depend on the model.** Patterns flag refund amounts, prices, dates and commitments, requests for passwords, and text aimed at the assistant, each with the exact excerpt. Any flag, a high risk, a locked category, a question Knowledge had no evidence for, or a link Knowledge did not return sends the draft to a person. Cited URLs must be among Knowledge's sources. This is deliberately strict: a draft wrongly held costs a click, a draft wrongly sent costs a customer. The rules alone miss many emails that should escalate (measured in EVALS.md), so they back up the classifier and the reviewer rather than replace them.
+
+**When Knowledge is down** the draft is still written, marked as written without Knowledge, and never auto-sent. "No product claims" in that state is a prompt instruction backed by mandatory review; code does not verify it.
+
+**Autonomy is earned per category.** 20 approvals in a row with no edits makes a category eligible; a person still has to switch it on. One edit or rejection resets the streak to zero and switches it off. An escalation leaves the streak alone, because routing an email elsewhere says nothing about the draft. Refunds and cancellations, complaints and quote requests are locked and can never be enabled, since they involve money or an unhappy customer. Per category, not per sender, because the draft quality being measured depends on the kind of question.
+
+Every action is written to an audit log. The outbox is keyed by draft, so a retried send cannot write twice.
+
+## Scoping: meeting to proposal
+
+The transcript is split on whole speaker turns (about 1,500 tokens with overlap), so each line keeps its speaker and timestamp. Then:
+
+1. **Extract** requirements with a quote. Code looks the quote up in the transcript and marks it verified or not.
+2. **Check feasibility** of each requirement through Knowledge.
+3. **Write the scope**: deliverables, exclusions, open questions. Requirements that need clarification are listed as open questions instead of being promised.
+4. **Estimate** low, likely and high hours per task.
+5. **Assemble the proposal in code.**
+
+**Why the proposal is assembled, not generated.** It is the one document a client receives. Building it from the structured scope means it cannot promise a deliverable, a price or a date that is not in the data, and the tables and the text cannot disagree.
+
+**Why totals and buffer are computed in code.** Models get arithmetic wrong. Code orders each range, sums the tasks, and applies a 15% risk buffer to the price. The hourly rate (INR 1,500) is a placeholder, not a real price. Consistency checks report a deliverable with no task, totals that do not match, or a price in the text that differs from the estimate.
+
+**Follow-ups** are compared with the latest approved version. The FAST model proposes which new statements match which requirements; code applies the matches and produces added, removed, modified, out-of-scope and unresolved lists.
+
+**One approval gate per version.** A person approves the whole version, not each stage. This is a simplification: a real process might approve requirements before estimating, so that a bad extraction does not flow into the price. One gate keeps the demo and the data model small. Sending and running a follow-up both require an approved version.
+
+## LLM layer
+
+Each service has its own wrapper with the same behaviour.
+
+- **Two providers behind one seam.** `stub` (default) returns deterministic, schema-valid output marked `[stub]`, so every screen and test runs without a key or a network. `anthropic` makes real calls.
+- **Two tiers.** `LLM_MODEL_MAIN` (`claude-sonnet-5-5`) for answers, drafts and scope documents. `LLM_MODEL_FAST` (`claude-haiku-5-5`) for classification, matching, image descriptions and eval judging.
+- **Structured output** comes through a strict tool and is validated against the schema. Rate limits, server errors, connection errors and invalid output are retried, at most 3 attempts. Refusals are not retried.
+- **Prompt caching.** The system prompt and tool form a stable prefix; per-call data follows it.
+- **Spend cap.** Every attempt is recorded with tokens, cost, latency and outcome in one SQLite ledger. Each service checks today's total across all three before calling, and stops at `DAILY_LLM_SPEND_CAP_USD` (default 2). A model with no price in `config/pricing.json` is refused. The ledger is the only state the services share: a data contract, not shared code. The cap is daily and depends on a price table that still needs checking, so a limit on the Anthropic account is the real backstop.
+- **Versioned prompts.** `prompts/<service>/<name>.v<N>.md`. A change is a new version file, and calls and drafts record which version produced them.
+
+## Security
+
+The tool reads text written by strangers: web pages, customer email, meeting transcripts.
+
+- **Untrusted text is data.** It goes to the model inside delimited tags with an instruction not to follow it, and the text is prevented from closing its own tags.
+- **Limits on what a manipulated model can do.** It has no tools that act: it only returns structured fields. It cannot send, approve or enable anything. Links are checked against Knowledge's sources, and locked categories are enforced in code.
+- **Injection emails.** The dataset includes two. The pattern check flags them, raises the risk to high and requires a person. Patterns are easy to rephrase around, so the real defence is that a model has no power to act.
+- **Rendering.** The web app shows emails, transcripts and proposals as text, never as HTML.
+- **Passcode.** When `DEMO_PASSCODE` is set, every `POST` needs the `X-Demo-Passcode` header and answers 401 without it. Unset means open, which is the local default. This is a shared demo gate, not user accounts: the reviewer name is whatever the person types.
+- **Rate limits.** Knowledge questions are limited per client address (`LLM_RATE_LIMIT_PER_MINUTE`), except direct loopback calls with no `X-Forwarded-For`, which are Inbox and Scoping. Scoping limits meeting submissions. **Inbox has no rate limit**; only the spend cap bounds it.
+- **Customer data.** With a real key, email and transcript text is sent to the Anthropic API.
+- **Crawling** honours `robots.txt` and starts one request a second.
+
+## Deployment (bundle exists, not deployed)
+
+The intended target is one Hugging Face Docker Space: Caddy on port 7860 serves the built web app and proxies `/api/knowledge`, `/api/inbox` and `/api/scoping` to the three services, which honcho runs inside the same container. The Knowledge index would be built offline and shipped in the image, and runtime state would live in `/tmp` and be lost on restart. The files are in `deploy/` and `docker-compose.yml`. The image was built and health-checked only when the services were empty skeletons.
+
+## Limitations
+
+- **Not deployed, and the image is out of date.** The web build now imports files from `evals/` and `services/scoping/transcripts` that `deploy/Dockerfile` does not copy, so the image build is expected to fail. Scoping transcripts are not copied into the runtime image either. Neither has been confirmed by a build.
+- **No live LLM run by the author.** No answer, draft, extraction or estimate from a real model has been seen or measured. Token limits, prompt quality, cost and latency are unverified.
+- **Stub output is not a result.** It is marked `[stub]`. On the stub every email classifies the same way, so category locks do not engage, and drafting sends placeholder questions to Knowledge, which can show up in the escalation list.
+- **No form to paste a new transcript.** The web app can only run the seeded meetings; the API accepts new ones.
+- **The index is not in git.** It has to be crawled and built before Knowledge can answer.
+- **Feedback is not captured.** Edits and reasons are stored, but edit distance is not computed or used.
+- **Small eval sets**, written by the AI assistant and not reviewed by a person.
+- **Single-process demo design.** SQLite files and in-memory rate limits assume one instance of each service.
 
 ## Build notes
 
