@@ -1,0 +1,18 @@
+{
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "models": {
+    "claude-opus-5-5": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "claude-haiku-5-5": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    }
+  }
+}

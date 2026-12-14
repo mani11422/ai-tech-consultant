@@ -1,0 +1,51 @@
+# AI Tech Consultant
+
+An internal tool for a small software company:
+
+- **Knowledge**: answers product questions from the Brilliant Directories help center, with citations, and escalates to a human when unsure.
+- **Inbox**: drafts customer email replies from Knowledge answers; a human reviews them until a category earns autonomy.
+- **Scopes**: turns client meeting transcripts into requirements, estimates and a proposal, and diffs follow-ups against the approved baseline.
+
+Architecture and deployment: [DESIGN.md](DESIGN.md). Current work: [PLAN.md](PLAN.md). UI rules: [docs/design-system.md](docs/design-system.md).
+
+## Requirements
+
+- Node 22 or later
+- Python 3.12 or later (`PYTHON` env var selects the interpreter for setup)
+- Docker, only for the production image
+
+## Run locally
+
+```powershell
+copy .env.example .env      # then set ANTHROPIC_API_KEY
+npm run setup               # npm install + one venv per Python service
+npm run dev                 # knowledge :8001, inbox :8002, scoping :8003, web :5173
+npm run smoke               # in a second terminal: checks every /health
+```
+
+## Commands
+
+| Command             | Does                                                              |
+| ------------------- | ----------------------------------------------------------------- |
+| `npm run setup`     | installs Node workspaces and creates `services/*/.venv`           |
+| `npm run dev`       | runs all four processes with reload                               |
+| `npm run test`      | pytest for Python services, vitest for inbox and web              |
+| `npm run lint`      | ruff, eslint, prettier, tsc                                       |
+| `npm run format`    | ruff format and prettier                                          |
+| `npm run eval`      | runs eval suites; see [EVALS.md](EVALS.md)                        |
+| `npm run smoke`     | health check; `-- --base-url http://localhost:7860` for the image |
+| `npm run docker:up` | builds and runs the production image on :7860                     |
+
+## Layout
+
+```
+services/knowledge   Python, FastAPI    crawl, index, answer, escalate
+services/inbox       TypeScript, Express classify, draft, review, autonomy
+services/scoping     Python, FastAPI    scoping agents, projects, baselines, diffs
+web                  React, Vite        one app, four workspaces
+prompts/<service>    versioned prompts, <name>.v<N>.md
+evals                eval suites and runner
+config               pricing.json and other non-secret config
+deploy               Dockerfile, Procfile, Caddyfile, prebuilt knowledge snapshot
+scripts              setup, venv runner, smoke check
+```

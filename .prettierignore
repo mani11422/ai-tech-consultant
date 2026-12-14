@@ -1,0 +1,10 @@
+node_modules
+dist
+.venv
+data
+deploy/data
+package-lock.json
+services/knowledge
+services/scoping
+prompts
+evals

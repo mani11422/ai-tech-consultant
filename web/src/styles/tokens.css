@@ -1,0 +1,102 @@
+/* Design tokens. Rules for using them are in docs/design-system.md. */
+:root {
+  /* Type */
+  --font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Neutrals */
+  --gray-0: #ffffff;
+  --gray-25: #fbfbfc;
+  --gray-50: #f6f7f9;
+  --gray-100: #eef0f3;
+  --gray-200: #e1e4e9;
+  --gray-300: #cdd2d9;
+  --gray-400: #a3aab5;
+  --gray-500: #79818e;
+  --gray-600: #5b6370;
+  --gray-700: #434a55;
+  --gray-800: #2b313a;
+  --gray-900: #171b21;
+
+  /* Accent: deep blue */
+  --blue-50: #eef3fd;
+  --blue-100: #dbe5fa;
+  --blue-600: #1f4fb8;
+  --blue-700: #1a429c;
+  --blue-800: #15367f;
+
+  /* Semantic, used sparingly */
+  --green-50: #edf7f0;
+  --green-700: #1f7a3d;
+  --amber-50: #fdf5e6;
+  --amber-700: #9a5b00;
+  --red-50: #fcefee;
+  --red-700: #b3261e;
+
+  /* Roles */
+  --color-bg: var(--gray-25);
+  --color-surface: var(--gray-0);
+  --color-surface-muted: var(--gray-50);
+  --color-surface-hover: var(--gray-100);
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600);
+  --color-text-subtle: var(--gray-500);
+
+  --color-accent: var(--blue-600);
+  --color-accent-hover: var(--blue-700);
+  --color-accent-pressed: var(--blue-800);
+  --color-accent-subtle: var(--blue-50);
+  --color-on-accent: var(--gray-0);
+
+  --color-approved: var(--green-700);
+  --color-approved-bg: var(--green-50);
+  --color-review: var(--amber-700);
+  --color-review-bg: var(--amber-50);
+  --color-failed: var(--red-700);
+  --color-failed-bg: var(--red-50);
+
+  /* Spacing: 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --border: 1px solid var(--color-border);
+  --border-strong: 1px solid var(--color-border-strong);
+  --focus-ring: 2px solid var(--color-accent);
+  /* Only for elements that float above content: menus, popovers, dialogs. */
+  --shadow-overlay: 0 4px 12px rgb(23 27 33 / 0.08);
+
+  /* Layout */
+  --sidebar-width: 216px;
+  --topbar-height: 44px;
+  --row-height: 32px;
+  --control-height: 28px;
+  --status-dot-size: 8px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-skeleton: 1.4s;
+}

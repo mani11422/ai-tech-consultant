@@ -1,0 +1,4 @@
+knowledge: /opt/venvs/knowledge/bin/uvicorn knowledge.api.app:create_app --factory --host 127.0.0.1 --port 8001
+inbox: node /app/services/inbox/dist/main.js
+scoping: /opt/venvs/scoping/bin/uvicorn scoping.api.app:create_app --factory --host 127.0.0.1 --port 8003
+caddy: caddy run --config /app/deploy/Caddyfile --adapter caddyfile

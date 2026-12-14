@@ -1,0 +1,69 @@
+# Plan
+
+Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop for review.
+
+## P0 Scaffold
+
+- [x] Layout, settings, health endpoints, tooling, deploy skeleton, docs
+
+## P1A Knowledge: ingest
+
+- [ ] Sitemap reader and polite crawler (rate limit, robots, conditional requests)
+- [ ] Crawl state in SQLite; resumes after interruption
+- [ ] HTML to clean sections with headings and source URLs
+- [ ] Screenshot download and image descriptions (LLM, cached by image hash)
+
+## P1B Knowledge: index
+
+- [ ] Chunker that respects headings
+- [ ] SQLite FTS5 keyword index and Chroma vector index
+- [ ] Hybrid retrieval with reciprocal rank fusion (`rrf.py`)
+- [ ] Snapshot build command that writes `deploy/data/knowledge`
+
+## P1C Knowledge: answer and escalate
+
+- [ ] Answer endpoint with citations to source URLs and screenshots
+- [ ] Confidence and refusal rules; escalation records with reason
+- [ ] Retrieval and answer eval sets, first measured results in EVALS.md
+
+## P2 Inbox Agent
+
+- [ ] Email intake and classification
+- [ ] Draft via the Knowledge client; escalation passthrough
+- [ ] Review queue: approve, edit, reject; edit distance captured as feedback
+- [ ] Earned autonomy: per-category streaks, reset on edit or reject, thresholds from settings
+
+## P3 Meeting to Scope
+
+- [ ] Transcript intake; requirements extraction
+- [ ] Feasibility (via Knowledge), scope, estimates, proposal
+- [ ] Approval gates per stage; approved baseline
+- [ ] Follow-up transcripts diffed against the baseline; `BaselineNotApproved` when there is none
+
+## PW Web app
+
+- [ ] Shell: sidebar, top bar with service health
+- [ ] Knowledge, Inbox, Scopes and Evals workspaces
+- [ ] Empty, loading and error states on every screen
+
+## P4 Evals
+
+- [ ] `npm run eval` runs every suite and writes results
+- [ ] Evals workspace reads stored results
+
+## PX Demo safety and cost
+
+- [ ] Passcode gate in web and on mutating endpoints
+- [ ] Per-IP rate limit on LLM endpoints
+- [ ] Spend ledger and daily cap from `config/pricing.json`
+
+## PR Review
+
+- [ ] Full lint, test and eval run
+- [ ] Code review pass against CLAUDE.md; docs pass
+
+## P5 Deploy
+
+- [ ] Seeds for runtime data
+- [ ] `scripts/deploy.py`: assemble the Space bundle and push
+- [ ] `npm run smoke` against the Space URL

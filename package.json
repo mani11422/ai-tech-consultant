@@ -1,0 +1,34 @@
+{
+  "name": "ai-tech-consultant",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "services/inbox",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently --kill-others-on-fail --names knowledge,inbox,scoping,web --prefix-colors blue,magenta,cyan,gray \"npm:dev:knowledge\" \"npm:dev:inbox\" \"npm:dev:scoping\" \"npm:dev:web\"",
+    "dev:knowledge": "node --env-file-if-exists=.env scripts/venv.mjs knowledge uvicorn knowledge.api.app:create_app --factory --port 8001 --reload",
+    "dev:scoping": "node --env-file-if-exists=.env scripts/venv.mjs scoping uvicorn scoping.api.app:create_app --factory --port 8003 --reload",
+    "dev:inbox": "npm run dev --workspace services/inbox",
+    "dev:web": "npm run dev --workspace web",
+    "test": "npm run test:knowledge && npm run test:scoping && npm run test --workspaces",
+    "test:knowledge": "node scripts/venv.mjs knowledge pytest",
+    "test:scoping": "node scripts/venv.mjs scoping pytest",
+    "lint": "npm run lint:knowledge && npm run lint:scoping && npm run lint --workspaces && prettier --check \"*.{json,md}\" docs config",
+    "lint:knowledge": "node scripts/venv.mjs knowledge ruff check . && node scripts/venv.mjs knowledge ruff format --check .",
+    "lint:scoping": "node scripts/venv.mjs scoping ruff check . && node scripts/venv.mjs scoping ruff format --check .",
+    "format": "node scripts/venv.mjs knowledge ruff format . && node scripts/venv.mjs scoping ruff format . && prettier --write .",
+    "eval": "python evals/run.py",
+    "smoke": "node scripts/smoke.mjs",
+    "docker:up": "docker compose up --build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3"
+  }
+}

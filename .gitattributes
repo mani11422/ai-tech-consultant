@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+
+# Prebuilt knowledge snapshot shipped in the image.
+deploy/data/** filter=lfs diff=lfs merge=lfs -text
+deploy/data/.gitkeep !filter !diff !merge text
