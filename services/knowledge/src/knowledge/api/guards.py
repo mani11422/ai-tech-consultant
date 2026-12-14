@@ -9,6 +9,7 @@ from knowledge.errors import PasscodeRequired, RateLimited
 from knowledge.settings import Settings
 
 PASSCODE_HEADER = "X-Demo-Passcode"
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1"})
 
 
 def require_passcode(settings: Settings) -> Callable[[Request], None]:
@@ -36,6 +37,8 @@ class RateLimiter:
         self._hits: dict[str, deque[float]] = {}
 
     def __call__(self, request: Request) -> None:
+        if self.is_internal(request):
+            return
         key = self.client_ip(request)
         now = self._clock()
         hits = self._hits.setdefault(key, deque())
@@ -44,6 +47,12 @@ class RateLimiter:
         if len(hits) >= self._per_minute:
             raise RateLimited(f"more than {self._per_minute} questions a minute from this address")
         hits.append(now)
+
+    def is_internal(self, request: Request) -> bool:
+        # Inbox and Scoping call directly; anything from outside arrives through a proxy,
+        # which sets X-Forwarded-For.
+        peer = request.client.host if request.client else None
+        return peer in LOOPBACK_HOSTS and "x-forwarded-for" not in request.headers
 
     def client_ip(self, request: Request) -> str:
         peer = request.client.host if request.client else "unknown"

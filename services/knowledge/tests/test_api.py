@@ -195,3 +195,21 @@ def test_query_is_rate_limited_per_address(tmp_path: Path) -> None:
     codes = [client.post("/v1/query", json={"question": QUESTION}).status_code for _ in range(3)]
 
     assert codes == [200, 200, 429]
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "::1"])
+def test_internal_calls_are_not_rate_limited(tmp_path: Path, host: str) -> None:
+    settings = api_settings(tmp_path, LLM_RATE_LIMIT_PER_MINUTE=1)
+    build_index(settings)
+    app = create_app(settings, embedder=FakeEmbedder(), llm=create_llm_client(settings))
+    client = TestClient(app, client=(host, 50000))
+    ask = {"question": QUESTION}
+
+    direct = [client.post("/v1/query", json=ask).status_code for _ in range(3)]
+    proxied = [
+        client.post("/v1/query", json=ask, headers={"X-Forwarded-For": "203.0.113.7"}).status_code
+        for _ in range(2)
+    ]
+
+    assert direct == [200, 200, 200]
+    assert proxied == [200, 429]
