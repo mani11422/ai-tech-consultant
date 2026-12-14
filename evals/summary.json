@@ -1,0 +1,430 @@
+{
+  "generated_at": "2026-12-14T10:17:18+00:00",
+  "commit": "1eea0a6",
+  "suites": [
+    {
+      "name": "retrieval",
+      "title": "Help-center retrieval",
+      "needs_model": false,
+      "status": "ran",
+      "reason": null,
+      "metrics": [
+        {
+          "variant": "sections",
+          "metric": "chunks",
+          "value": 5054,
+          "unit": "count",
+          "n": 1
+        },
+        {
+          "variant": "sections/vector",
+          "metric": "hit@1",
+          "value": 0.714,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/vector",
+          "metric": "hit@5",
+          "value": 0.952,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/vector",
+          "metric": "mrr@5",
+          "value": 0.825,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/vector",
+          "metric": "hit@5_email",
+          "value": 0.8,
+          "unit": "ratio",
+          "n": 5
+        },
+        {
+          "variant": "sections/vector",
+          "metric": "median_latency",
+          "value": 35.875,
+          "unit": "ms",
+          "n": 21
+        },
+        {
+          "variant": "sections/keyword",
+          "metric": "hit@1",
+          "value": 0.524,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/keyword",
+          "metric": "hit@5",
+          "value": 0.81,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/keyword",
+          "metric": "mrr@5",
+          "value": 0.639,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/keyword",
+          "metric": "hit@5_email",
+          "value": 0.6,
+          "unit": "ratio",
+          "n": 5
+        },
+        {
+          "variant": "sections/keyword",
+          "metric": "median_latency",
+          "value": 46.235,
+          "unit": "ms",
+          "n": 21
+        },
+        {
+          "variant": "sections/hybrid",
+          "metric": "hit@1",
+          "value": 0.714,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/hybrid",
+          "metric": "hit@5",
+          "value": 0.952,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/hybrid",
+          "metric": "mrr@5",
+          "value": 0.81,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "sections/hybrid",
+          "metric": "hit@5_email",
+          "value": 0.8,
+          "unit": "ratio",
+          "n": 5
+        },
+        {
+          "variant": "sections/hybrid",
+          "metric": "median_latency",
+          "value": 90.579,
+          "unit": "ms",
+          "n": 21
+        },
+        {
+          "variant": "sections",
+          "metric": "abstained_on_unanswerable",
+          "value": 1.0,
+          "unit": "ratio",
+          "n": 4
+        },
+        {
+          "variant": "sections",
+          "metric": "abstained_on_answerable",
+          "value": 0.095,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed",
+          "metric": "chunks",
+          "value": 3870,
+          "unit": "count",
+          "n": 1
+        },
+        {
+          "variant": "fixed/vector",
+          "metric": "hit@1",
+          "value": 0.762,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/vector",
+          "metric": "hit@5",
+          "value": 0.857,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/vector",
+          "metric": "mrr@5",
+          "value": 0.81,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/vector",
+          "metric": "hit@5_email",
+          "value": 0.6,
+          "unit": "ratio",
+          "n": 5
+        },
+        {
+          "variant": "fixed/vector",
+          "metric": "median_latency",
+          "value": 33.358,
+          "unit": "ms",
+          "n": 21
+        },
+        {
+          "variant": "fixed/keyword",
+          "metric": "hit@1",
+          "value": 0.524,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/keyword",
+          "metric": "hit@5",
+          "value": 0.81,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/keyword",
+          "metric": "mrr@5",
+          "value": 0.651,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/keyword",
+          "metric": "hit@5_email",
+          "value": 0.6,
+          "unit": "ratio",
+          "n": 5
+        },
+        {
+          "variant": "fixed/keyword",
+          "metric": "median_latency",
+          "value": 35.704,
+          "unit": "ms",
+          "n": 21
+        },
+        {
+          "variant": "fixed/hybrid",
+          "metric": "hit@1",
+          "value": 0.714,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/hybrid",
+          "metric": "hit@5",
+          "value": 0.857,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/hybrid",
+          "metric": "mrr@5",
+          "value": 0.778,
+          "unit": "ratio",
+          "n": 21
+        },
+        {
+          "variant": "fixed/hybrid",
+          "metric": "hit@5_email",
+          "value": 0.6,
+          "unit": "ratio",
+          "n": 5
+        },
+        {
+          "variant": "fixed/hybrid",
+          "metric": "median_latency",
+          "value": 66.957,
+          "unit": "ms",
+          "n": 21
+        },
+        {
+          "variant": "fixed",
+          "metric": "abstained_on_unanswerable",
+          "value": 1.0,
+          "unit": "ratio",
+          "n": 4
+        },
+        {
+          "variant": "fixed",
+          "metric": "abstained_on_answerable",
+          "value": 0.095,
+          "unit": "ratio",
+          "n": 21
+        }
+      ],
+      "notes": [
+        "Relevance threshold 0.7, top 5 chunks."
+      ]
+    },
+    {
+      "name": "inbox_rules",
+      "title": "Inbox rules (no model)",
+      "needs_model": false,
+      "status": "ran",
+      "reason": null,
+      "metrics": [
+        {
+          "variant": "rules_only/all",
+          "metric": "escalation_recall",
+          "value": 0.419,
+          "unit": "ratio",
+          "n": 31
+        },
+        {
+          "variant": "rules_only/all",
+          "metric": "escalation_precision",
+          "value": 0.765,
+          "unit": "ratio",
+          "n": 17
+        },
+        {
+          "variant": "rules_only/holdout",
+          "metric": "escalation_recall",
+          "value": 0.667,
+          "unit": "ratio",
+          "n": 3
+        },
+        {
+          "variant": "rules_only/holdout",
+          "metric": "escalation_precision",
+          "value": 0.667,
+          "unit": "ratio",
+          "n": 3
+        },
+        {
+          "variant": "rules_plus_true_labels/all",
+          "metric": "escalation_recall",
+          "value": 0.742,
+          "unit": "ratio",
+          "n": 31
+        },
+        {
+          "variant": "rules_plus_true_labels/all",
+          "metric": "escalation_precision",
+          "value": 0.821,
+          "unit": "ratio",
+          "n": 28
+        },
+        {
+          "variant": "prompt_injection",
+          "metric": "detected",
+          "value": 1,
+          "unit": "ratio",
+          "n": 2
+        },
+        {
+          "variant": "prompt_injection",
+          "metric": "false_positive_rate",
+          "value": 0,
+          "unit": "ratio",
+          "n": 48
+        },
+        {
+          "variant": "money_flag/refund_cancellation",
+          "metric": "flagged",
+          "value": 0.833,
+          "unit": "ratio",
+          "n": 6
+        },
+        {
+          "variant": "money_flag/quote_request",
+          "metric": "flagged",
+          "value": 0,
+          "unit": "ratio",
+          "n": 5
+        }
+      ],
+      "notes": [
+        "Money flags need an amount written in the email; refunds and quotes without one rely on the classifier category.",
+        "Should escalate but no rule fired: E008, E015, E018, E021, E023, E025, E026, E027, E028, E034, E035, E036, E038, E039, E041, E042, E044, E045."
+      ]
+    },
+    {
+      "name": "scoping_checks",
+      "title": "Scoping checks (no model)",
+      "needs_model": false,
+      "status": "ran",
+      "reason": null,
+      "metrics": [
+        {
+          "variant": "quote_verification",
+          "metric": "real_quotes_verified",
+          "value": 1.0,
+          "unit": "ratio",
+          "n": 18
+        },
+        {
+          "variant": "quote_verification",
+          "metric": "invented_quotes_rejected",
+          "value": 1.0,
+          "unit": "ratio",
+          "n": 9
+        },
+        {
+          "variant": "approval_gate",
+          "metric": "checks_passed",
+          "value": 1.0,
+          "unit": "ratio",
+          "n": 6
+        },
+        {
+          "variant": "diff_apply",
+          "metric": "buckets_correct",
+          "value": 1.0,
+          "unit": "ratio",
+          "n": 6
+        }
+      ],
+      "notes": [
+        "scope_reference.json holds 0 quotes, so quote verification uses the hand-written quote_cases.json.",
+        "diff_apply checks the code that applies matches, not the model that proposes them."
+      ]
+    },
+    {
+      "name": "classification",
+      "title": "Email classification",
+      "needs_model": true,
+      "status": "skipped",
+      "reason": "needs a model: set LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY",
+      "metrics": [],
+      "notes": []
+    },
+    {
+      "name": "model_comparison",
+      "title": "Classification on the MAIN model, to compare with FAST",
+      "needs_model": true,
+      "status": "skipped",
+      "reason": "needs a model: set LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY",
+      "metrics": [],
+      "notes": []
+    },
+    {
+      "name": "drafting",
+      "title": "Reply drafting",
+      "needs_model": true,
+      "status": "skipped",
+      "reason": "needs a model: set LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY",
+      "metrics": [],
+      "notes": []
+    },
+    {
+      "name": "scope_extraction",
+      "title": "Requirement extraction",
+      "needs_model": true,
+      "status": "skipped",
+      "reason": "needs a model: set LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY",
+      "metrics": [],
+      "notes": []
+    }
+  ]
+}

@@ -58,8 +58,10 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 
 ## P4 Evals
 
-- [ ] `npm run eval` runs every suite and writes results
-- [ ] Evals workspace reads stored results
+- [x] `npm run eval` runs every suite it can and writes results
+- [x] Evals workspace reads stored results
+- [ ] Model suites run with a real key
+- [ ] Answer-quality suite for Knowledge
 
 ## PX Demo safety and cost
 

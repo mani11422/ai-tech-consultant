@@ -40,7 +40,7 @@ npm run index                    # downloads the embedding model on first use
 | `npm run test`                                              | pytest for Python services, vitest for inbox and web                                                                        |
 | `npm run lint`                                              | ruff, eslint, prettier, tsc                                                                                                 |
 | `npm run format`                                            | ruff format and prettier                                                                                                    |
-| `npm run eval`                                              | runs eval suites; see [EVALS.md](EVALS.md)                                                                                  |
+| `npm run eval`                                              | runs the eval suites and writes `evals/summary.*`; model suites are skipped without a key; see [EVALS.md](EVALS.md)         |
 | `npm run ingest -- --limit 20`                              | crawls the help center into `data/knowledge/ingest.sqlite`; also `--full`, `--resume`                                       |
 | `npm run index`                                             | chunks, embeds and indexes crawled articles into `data/knowledge/index.sqlite`; only changed articles are redone            |
 | `npm run search -- "how do I change my logo" --mode hybrid` | searches the index; modes `vector`, `keyword`, `hybrid`                                                                     |
