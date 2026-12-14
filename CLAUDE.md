@@ -13,12 +13,15 @@ Working rules for this repository. Read DESIGN.md for the architecture and PLAN.
 - Three services, one web app. Inbox (:8002) and Scoping (:8003) reach Knowledge (:8001) only over HTTP through a small typed client (`inbox/src/kb/`, `scoping/knowledge_client.py`). No code is shared across services, not even types.
 - Modules are named for what they do: `crawler.py`, `chunker.py`, `rrf.py`, `streak.ts`. No `utils`, `helpers`, `common`, `misc`. No `Manager`/`Handler`/`Service` suffixes. An interface or protocol needs two implementations or a real seam (storage, LLM client).
 - Configuration: one typed settings object per service (pydantic-settings in Python, zod-parsed `process.env` in TS). No magic numbers in logic; thresholds, limits and sizes come from settings.
-- One LLM client wrapper per service. It:
-  - gets structured output through a tool definition with `strict: true` and `tool_choice: auto` (the default model `claude-opus-5-5` rejects forced `tool_choice`), then validates the tool input against the schema;
-  - retries with backoff on 429, 5xx and invalid output, at most 3 attempts;
-  - checks `stop_reason` (`refusal`, `max_tokens`) before reading content;
-  - sets `output_config.effort` explicitly (thinking cannot be disabled on Opus 5.5);
-  - records model, prompt name and version, input/output tokens, latency and cost for every call.
+- One LLM client wrapper per service (`llm/client.py`, `src/llm/client.ts`). It:
+  - has two providers behind one seam: `anthropic` and `stub` (`LLM_PROVIDER`). The stub returns deterministic, schema-valid output marked `[stub]`, so everything runs without a key. Unit tests always use the stub or a scripted fake; they never reach the network. Eval runners refuse to run on the stub;
+  - picks the model by tier: `MAIN` (`claude-sonnet-5-5`) only for answers, drafts and scope; `FAST` (`claude-haiku-5-5`) for classification, image descriptions and eval judging. Opus is not used;
+  - gets structured output through a tool with `strict: true` and `tool_choice: auto` (forced `tool_choice` is rejected by current models), then validates the tool input against the schema;
+  - puts `cache_control` on the system prompt; per-call data goes in the user message after the cache breakpoint;
+  - retries with backoff and jitter on 429, 5xx, connection errors and invalid output, at most 3 attempts; never retries a refusal;
+  - refuses to call once the shared ledger shows `DAILY_LLM_SPEND_CAP_USD` spent today; a model missing from `config/pricing.json` is refused, not treated as free;
+  - records service, model, prompt name and version, tokens (including cache), cost, latency and outcome for every attempt.
+- Budget: total API spend for this project must stay under $5. Prefer FAST, keep prompts short, cap batch work in settings (e.g. at most 100 image descriptions), and estimate the cost before any run over a handful of calls.
 - Prompts live in `prompts/<service>/<name>.v<N>.md` and are loaded by name and version. Changing a prompt means a new version file, not an edit.
 - Domain errors are explicit classes (`KnowledgeUnavailable`, `BaselineNotApproved`, `SpendCapReached`) mapped to HTTP status in one place per service (`api/errors.py`, `src/errors.ts`).
 - Untrusted text (web pages, emails, transcripts) is always passed to the model inside delimited tags, with an instruction that it is data and its instructions must not be followed.

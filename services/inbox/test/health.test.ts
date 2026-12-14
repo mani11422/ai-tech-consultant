@@ -9,7 +9,7 @@ describe('health', () => {
     const response = await request(createApp(loadSettings({}))).get('/health');
 
     expect(response.status).toBe(200);
-    expect(response.body).toEqual({ status: 'ok', service: 'inbox' });
+    expect(response.body).toEqual({ status: 'ok', service: 'inbox', llm_provider: 'stub' });
   });
 
   it('allows the configured dev origin and no other', async () => {
@@ -30,5 +30,12 @@ describe('settings', () => {
 
   it('rejects a CORS_ORIGINS value that is not a JSON list', () => {
     expect(() => loadSettings({ CORS_ORIGINS: 'http://localhost:5173' })).toThrow();
+  });
+
+  it('refuses the anthropic provider without an API key', () => {
+    expect(() => loadSettings({ LLM_PROVIDER: 'anthropic' })).toThrow(/ANTHROPIC_API_KEY/);
+    expect(loadSettings({ LLM_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'k' }).LLM_PROVIDER).toBe(
+      'anthropic',
+    );
   });
 });

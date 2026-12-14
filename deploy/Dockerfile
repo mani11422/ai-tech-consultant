@@ -53,6 +53,7 @@ COPY config /app/config
 COPY deploy /app/deploy
 
 ENV DATA_ROOT=/tmp/data \
+    LLM_LEDGER_PATH=/tmp/data/llm_ledger.sqlite \
     XDG_CONFIG_HOME=/tmp/caddy/config \
     XDG_DATA_HOME=/tmp/caddy/data \
     NODE_ENV=production \

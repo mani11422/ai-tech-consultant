@@ -1,26 +1,47 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal, Self
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Effort = Literal["low", "medium", "high"]
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="SCOPING_", extra="ignore", env_ignore_empty=True)
 
     # Shared across services, so read without the service prefix.
+    llm_provider: Literal["anthropic", "stub"] = Field("stub", validation_alias="LLM_PROVIDER")
     anthropic_api_key: SecretStr | None = Field(None, validation_alias="ANTHROPIC_API_KEY")
-    llm_model: str = Field("claude-opus-5-5", validation_alias="LLM_MODEL")
+    llm_model_main: str = Field("claude-sonnet-5-5", validation_alias="LLM_MODEL_MAIN")
+    llm_model_fast: str = Field("claude-haiku-5-5", validation_alias="LLM_MODEL_FAST")
+    llm_effort_main: Effort = Field("medium", validation_alias="LLM_EFFORT_MAIN")
+    llm_effort_fast: Effort = Field("low", validation_alias="LLM_EFFORT_FAST")
+    llm_ledger_path: Path = Field(
+        Path("../../data/llm_ledger.sqlite"), validation_alias="LLM_LEDGER_PATH"
+    )
+    daily_llm_spend_cap_usd: float = Field(2.0, validation_alias="DAILY_LLM_SPEND_CAP_USD")
+    llm_rate_limit_per_minute: int = Field(10, validation_alias="LLM_RATE_LIMIT_PER_MINUTE")
     log_level: str = Field("info", validation_alias="LOG_LEVEL")
     demo_passcode: SecretStr | None = Field(None, validation_alias="DEMO_PASSCODE")
-    llm_rate_limit_per_minute: int = Field(10, validation_alias="LLM_RATE_LIMIT_PER_MINUTE")
-    daily_llm_spend_cap_usd: float = Field(5.0, validation_alias="DAILY_LLM_SPEND_CAP_USD")
     cors_origins: list[str] = Field(default_factory=list, validation_alias="CORS_ORIGINS")
+
+    llm_max_attempts: int = 3
+    llm_backoff_base_seconds: float = 1.0
+    llm_backoff_max_seconds: float = 20.0
+    llm_timeout_seconds: float = 60.0
 
     knowledge_url: str = "http://localhost:8001"
     data_dir: Path = Path("../../data/scoping")
     prompts_dir: Path = Path("../../prompts/scoping")
     pricing_path: Path = Path("../../config/pricing.json")
+
+    @model_validator(mode="after")
+    def _anthropic_needs_key(self) -> Self:
+        if self.llm_provider == "anthropic" and self.anthropic_api_key is None:
+            raise ValueError("LLM_PROVIDER=anthropic requires ANTHROPIC_API_KEY")
+        return self
 
 
 @lru_cache

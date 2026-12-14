@@ -54,7 +54,18 @@ browser ──> :7860 Caddy ──┬── /               static web build
 
 - `DEMO_PASSCODE`: the web app asks for it once and sends it as a header; every mutating endpoint requires it. Unset means no gate (local dev).
 - Per-IP rate limit on endpoints that call the LLM (`LLM_RATE_LIMIT_PER_MINUTE`). Behind Caddy and the HF proxy the client IP comes from `X-Forwarded-For`; only the proxy hops we control are trusted.
-- Daily spend cap (`DAILY_LLM_SPEND_CAP_USD`) computed from recorded token usage and `config/pricing.json`. A model with no price configured is refused rather than treated as free. Each service enforces the cap against its own ledger, so the worst case is three times the cap; acceptable for the demo.
+- Daily spend cap (`DAILY_LLM_SPEND_CAP_USD`, default $2) computed from recorded token usage and `config/pricing.json`. A model with no price configured is refused rather than treated as free.
+
+## LLM usage and budget
+
+Total API spend for the project must stay under $5, so cost is designed in rather than watched.
+
+- **Providers.** `LLM_PROVIDER=stub|anthropic`. The stub generates deterministic, schema-valid output from the requested schema, with every string marked `[stub]`. Every service, endpoint, screen and test works on it; switching to real calls is an `.env` change. Eval runners refuse to run on the stub because its scores would mean nothing.
+- **Two tiers.** `LLM_MODEL_MAIN` (`claude-sonnet-5-5`) for answers, drafts and scope documents, where quality is the product. `LLM_MODEL_FAST` (`claude-haiku-5-5`) for classification, image descriptions and eval judging. Opus is not used.
+- **Caching.** Each prompt version's system text and tool schema form a stable prefix with a cache breakpoint; untrusted per-call data comes after it.
+- **Caps.** Image descriptions are capped at `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS` (100). Retries are capped at 3 attempts and recorded, so a retry storm shows up in spend.
+- **One ledger.** All three services write call records to one SQLite file (`LLM_LEDGER_PATH`) with an identical `llm_calls` table, and each checks today's total across all services before calling. This is the one piece of state the services share. It is a data contract, not shared code; it exists so the cap is a true total rather than three separate caps.
+- **Limits of the cap.** It is daily, and in production the ledger lives in `/tmp`, so a Space restart resets it. It does not enforce the lifetime $5. Set a spend limit on the Anthropic account as the hard backstop.
 
 ## Open decisions
 

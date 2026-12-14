@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
 
+import { errorHandler } from './errors.js';
 import type { Settings } from './settings.js';
 
 export function createApp(settings: Settings): Express {
@@ -12,8 +13,9 @@ export function createApp(settings: Settings): Express {
   }
 
   app.get('/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'inbox' });
+    res.json({ status: 'ok', service: 'inbox', llm_provider: settings.LLM_PROVIDER });
   });
 
+  app.use(errorHandler);
   return app;
 }

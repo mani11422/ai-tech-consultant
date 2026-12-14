@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Turns meeting transcripts into approved scopes and diffs follow-ups against the baseline."
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic>=0.70",
+    "anthropic>=2.20,<3",
     "fastapi>=0.115",
     "httpx>=0.27",
     "pydantic>=2.9",
@@ -16,6 +16,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.3",
+    "pytest-asyncio>=0.24",
     "ruff>=0.8",
 ]
 
@@ -33,7 +34,11 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "RUF", "PTH", "T20"]
+# Domain errors are named for the condition (BaselineNotApproved), not suffixed with Error.
+ignore = ["N818"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

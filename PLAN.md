@@ -5,16 +5,20 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 ## P0 Scaffold
 
 - [x] Layout, settings, health endpoints, tooling, deploy skeleton, docs
+- [x] LLM wrapper per service with `anthropic` and `stub` providers, shared spend ledger, MAIN/FAST tiers
 
 ## P1A Knowledge: ingest
 
-- [ ] Sitemap reader and polite crawler (rate limit, robots, conditional requests)
-- [ ] Crawl state in SQLite; resumes after interruption
-- [ ] HTML to clean sections with headings and source URLs
-- [ ] Screenshot download and image descriptions (LLM, cached by image hash)
+- [ ] Obey robots.txt
+- [ ] `sitemap.py`: sitemap and sitemap index, validated, deduped, article URLs only
+- [ ] `manifest.py`: page manifest in SQLite, diff against sitemap, removed pages deactivated
+- [ ] `crawler.py`: bounded concurrency, delay, retries with backoff, resumable, unchanged pages skipped
+- [ ] `parser.py`: article title, markdown body, images with context; articles stored in SQLite
+- [ ] CLI `python -m knowledge.ingest --limit N | --full | --resume` with a one-line run report
 
 ## P1B Knowledge: index
 
+- [ ] Image descriptions with FAST, cached by image hash, at most `KNOWLEDGE_MAX_IMAGE_DESCRIPTIONS`
 - [ ] Chunker that respects headings
 - [ ] SQLite FTS5 keyword index and Chroma vector index
 - [ ] Hybrid retrieval with reciprocal rank fusion (`rrf.py`)
