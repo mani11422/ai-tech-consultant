@@ -1,0 +1,123 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: var(--border);
+}
+
+.filters {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--color-surface-muted);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 22px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.filter:hover {
+  color: var(--color-text);
+}
+
+.filterActive {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  flex: 1;
+  overflow: hidden;
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.reviewerLabel {
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+
+.reviewer {
+  width: 140px;
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  font-size: var(--text-13);
+  background: var(--color-surface);
+  border: var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.reviewer:placeholder-shown {
+  border-color: var(--color-review);
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr) 380px;
+  flex: 1;
+  min-height: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  border-right: var(--border);
+}
+
+.keys {
+  margin-top: auto;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+  border-top: var(--border);
+}
+
+.reading {
+  overflow: auto;
+  min-width: 0;
+}
+
+.readingSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+}
+
+.readingError {
+  grid-column: 2 / -1;
+  padding: var(--space-4);
+}
+
+.readingEmpty {
+  grid-column: 2 / -1;
+}

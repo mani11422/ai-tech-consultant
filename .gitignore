@@ -26,3 +26,8 @@ Thumbs.db
 # The prebuilt knowledge snapshot is committed (Git LFS) and ships in the image.
 !deploy/data/
 !deploy/data/**
+
+# The inbox email dataset is source data, not runtime state. Runtime inbox data stays under the
+# root data/ directory, which remains ignored.
+!services/inbox/data/
+!services/inbox/data/**

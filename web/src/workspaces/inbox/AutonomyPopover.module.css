@@ -1,0 +1,113 @@
+.root {
+  position: relative;
+}
+
+.on {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-regular);
+  color: var(--color-approved);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 5;
+  width: 340px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+}
+
+.intro,
+.note {
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin-top: var(--space-2);
+  color: var(--color-review);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-top: var(--border);
+}
+
+.rowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.category {
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+}
+
+.lockedTag {
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+
+.lockedReason,
+.state {
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.track {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  background: var(--color-surface-hover);
+  border-radius: 2px;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.fillDone {
+  background: var(--color-approved);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+}

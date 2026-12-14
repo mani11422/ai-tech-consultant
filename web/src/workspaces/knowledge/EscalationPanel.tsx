@@ -8,7 +8,8 @@ import { Badge } from '../../ui/Badge';
 import { Button } from '../../ui/Button';
 import { CloseIcon } from '../../ui/icons';
 import { EmptyState, ErrorState, SkeletonLine } from '../../ui/states';
-import { formatAgo, formatTimestamp } from './age';
+import { Switch } from '../../ui/Switch';
+import { formatAgo, formatTimestamp } from '../../ui/time';
 import styles from './EscalationPanel.module.css';
 import { escalationsKey } from './KnowledgeLayout';
 
@@ -77,11 +78,8 @@ function ResolveForm({ escalation }: { escalation: Escalation }) {
       />
 
       <div className={styles.toggleRow}>
-        <input
+        <Switch
           id={ids.general}
-          type="checkbox"
-          role="switch"
-          className={styles.switch}
           checked={appliesGenerally}
           aria-describedby={ids.generalHint}
           onChange={(event) => {

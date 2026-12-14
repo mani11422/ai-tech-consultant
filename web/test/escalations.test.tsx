@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { formatAge, formatAgo } from '../src/workspaces/knowledge/age';
+import { formatAge, formatAgo } from '../src/ui/time';
 import { fakeTransport, insufficient, json, renderApp } from './harness';
 
 afterEach(cleanup);

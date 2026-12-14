@@ -49,7 +49,8 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 - [x] Shell: sidebar, top bar with service health
 - [x] Passcode screen on 401 (server side is in PX)
 - [x] Knowledge workspace: ask with citations and screenshots, escalations with expert answers
-- [ ] Inbox, Scopes and Evals workspaces
+- [x] Inbox workspace against the contract in `docs/api/inbox.md` (mocked; backend is P2)
+- [ ] Scopes and Evals workspaces
 - [ ] Empty, loading and error states on every screen
 
 ## P4 Evals

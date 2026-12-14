@@ -4,7 +4,7 @@ import type { Escalation } from '../../api/knowledge';
 import { classNames } from '../../ui/classNames';
 import { EmptyState, ErrorState, SkeletonLine } from '../../ui/states';
 import { useNow } from '../../ui/useNow';
-import { formatAge, formatTimestamp } from './age';
+import { formatAge, formatTimestamp } from '../../ui/time';
 import { EscalationPanel } from './EscalationPanel';
 import styles from './EscalationsView.module.css';
 import { useEscalations } from './KnowledgeLayout';

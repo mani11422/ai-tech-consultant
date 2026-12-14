@@ -25,6 +25,7 @@ export const mockPasscode = import.meta.env.VITE_MOCK_PASSCODE ?? '';
 export const timing = {
   healthPollMs: 15_000,
   escalationsPollMs: 30_000,
+  inboxPollMs: 30_000,
   // Health is checked often, so a slow service should read as down rather than hang the dot.
   healthTimeoutMs: 4_000,
   requestTimeoutMs: 60_000,

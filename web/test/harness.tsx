@@ -5,6 +5,8 @@ import { createApi } from '../src/api/context';
 import type { Transport } from '../src/api/http';
 import type { QueryResult } from '../src/api/knowledge';
 import { App } from '../src/App';
+import { apiBases } from '../src/config';
+import { createMockTransport } from '../src/mocks/transport';
 import { routes } from '../src/routes';
 
 export interface Call {
@@ -37,6 +39,19 @@ export function fakeTransport(handler: Handler): Transport & { calls: Call[] } {
     return handler(call);
   };
   return Object.assign(transport, { calls });
+}
+
+// The real mock layer with no latency, recording every call: UI tests then run against the
+// same contract-checked responses the demo shows.
+export function mockServices(): Transport & { calls: Call[] } {
+  const inner = createMockTransport({
+    bases: apiBases,
+    passcode: '',
+    latencyMs: { min: 0, max: 0 },
+  });
+  return fakeTransport(({ url, method, body }) =>
+    inner(url, { method, body: body === undefined ? undefined : JSON.stringify(body) }),
+  );
 }
 
 export function renderApp(path: string, transport: Transport) {
