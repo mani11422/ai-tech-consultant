@@ -47,6 +47,7 @@ WORKDIR /app
 COPY --from=node-build /src/node_modules /app/node_modules
 COPY --from=node-build /src/services/inbox/package.json /app/services/inbox/package.json
 COPY --from=node-build /src/services/inbox/dist /app/services/inbox/dist
+COPY services/inbox/data /app/services/inbox/data
 COPY --from=node-build /src/web/dist /app/web
 COPY prompts /app/prompts
 COPY config /app/config
@@ -64,6 +65,7 @@ ENV DATA_ROOT=/tmp/data \
     INBOX_HOST=127.0.0.1 \
     INBOX_DATA_DIR=/tmp/data/inbox \
     INBOX_PROMPTS_DIR=/app/prompts/inbox \
+    INBOX_SEED_PATH=/app/services/inbox/data/emails.json \
     INBOX_PRICING_PATH=/app/config/pricing.json \
     INBOX_KNOWLEDGE_URL=http://127.0.0.1:8001 \
     SCOPING_DATA_DIR=/tmp/data/scoping \

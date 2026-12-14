@@ -128,7 +128,7 @@ Email `status` is the single workflow state:
 - `streak` counts consecutive `approve` reviews in the category. `edit` and `reject` reset it to 0 and switch autonomy off; `escalate` leaves it unchanged (routing, not a judgement on the draft).
 - `threshold` comes from settings (default 20). `eligible` is `streak >= threshold && !locked`.
 - `refund_cancellation`, `complaint` and `quote_request` are always `locked`, with a `locked_reason`.
-- With autonomy `enabled`, `process` sends a draft in that category straight to the outbox unless `requires_human` is true; the audit log records actor `autonomy`.
+- With autonomy `enabled`, `process` sends a draft in that category straight to the outbox unless `requires_human` is true or the draft is `kb_unavailable`; the audit log records actor `autonomy`, and `review` is `{action: "approve", reviewer: "autonomy", ...}`.
 
 ### AuditEntry
 

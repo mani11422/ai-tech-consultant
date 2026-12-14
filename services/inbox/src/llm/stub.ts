@@ -32,7 +32,11 @@ function generate(schema: JsonSchema, defs: Record<string, JsonSchema>, at: stri
     return options[0] ? generate(options[0], defs, at) : null;
   }
 
-  switch (schema.type) {
+  // Nullable fields arrive as a list such as ["string", "null"].
+  const type = Array.isArray(schema.type)
+    ? (schema.type as string[]).find((t) => t !== 'null')
+    : schema.type;
+  switch (type) {
     case 'object': {
       const properties = (schema.properties ?? {}) as Record<string, JsonSchema>;
       return Object.fromEntries(

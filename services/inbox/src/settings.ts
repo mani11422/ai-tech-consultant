@@ -36,6 +36,15 @@ const settingsSchema = z
     INBOX_LLM_BACKOFF_BASE_MS: z.coerce.number().positive().default(1000),
     INBOX_LLM_BACKOFF_MAX_MS: z.coerce.number().positive().default(20000),
     INBOX_LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
+    INBOX_SEED_PATH: z.string().default('data/emails.json'),
+    INBOX_KB_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),
+    INBOX_KB_TOP_K: z.coerce.number().int().positive().default(6),
+    INBOX_KB_MAX_QUESTIONS: z.coerce.number().int().positive().default(3),
+    INBOX_AUTONOMY_THRESHOLD: z.coerce.number().int().positive().default(20),
+    INBOX_PREVIEW_CHARS: z.coerce.number().int().positive().default(160),
+    INBOX_EMAIL_MAX_CHARS: z.coerce.number().int().positive().default(8000),
+    INBOX_CLASSIFY_MAX_TOKENS: z.coerce.number().int().positive().default(1024),
+    INBOX_DRAFT_MAX_TOKENS: z.coerce.number().int().positive().default(4000),
   })
   .refine((s) => s.LLM_PROVIDER === 'stub' || s.ANTHROPIC_API_KEY !== undefined, {
     error: 'LLM_PROVIDER=anthropic requires ANTHROPIC_API_KEY',

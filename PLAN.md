@@ -34,10 +34,10 @@ Each phase ends with `npm run lint`, `npm run test`, verify commands, and a stop
 
 ## P2 Inbox Agent
 
-- [ ] Email intake and classification
-- [ ] Draft via the Knowledge client; escalation passthrough
-- [ ] Review queue: approve, edit, reject; edit distance captured as feedback
-- [ ] Earned autonomy: per-category streaks, reset on edit or reject, thresholds from settings
+- [x] Email intake and classification (checked on the stub only)
+- [x] Draft via the Knowledge client, code policy checks, `needs_human` passthrough
+- [ ] Review queue: approve, edit, reject, escalate are done; edit distance captured as feedback is not
+- [x] Earned autonomy: per-category streaks, reset on edit or reject, threshold from settings
 
 ## P3 Meeting to Scope
 

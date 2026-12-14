@@ -59,3 +59,11 @@ Record of work done with an AI assistant: what it did, what a human decided, wha
 - Assistant chose: the threshold applies to cosine similarity (RRF scores are not comparable across questions); 0.70 after measuring 8 on-topic questions (0.71 to 0.78) and 7 off-topic ones (0.52 to 0.72); an answer citing nothing escalates; expert answers are searched as extra evidence with an empty URL; endpoints are async so shared SQLite connections stay on one thread.
 - Checked: knowledge tests, and a live stub server: an answered query, an escalated one, the escalation list, refresh scheduler start, snapshot copy (32.8 MB).
 - Not checked: real model answers (no API key); the web app against this server; the daily job actually firing; the Docker image.
+
+## 2026-12-14 P2 Inbox service
+
+- Human decided: implement `docs/api/inbox.md` exactly, the classify, Knowledge, draft, policy pipeline, the flag types, the test list, and a 17:30 deadline.
+- Assistant chose: any policy flag or an `insufficient_evidence` answer sends the draft to a person; a prompt injection raises the risk to high; `kb_unavailable` drafts are never sent by autonomy (contract line added); an autonomy send is recorded as a review by `autonomy`; "no product claims" without Knowledge is a prompt instruction backed by mandatory review, not verified in code.
+- Found in the live check and fixed: the stub provider could not generate nullable fields, so `process` failed; the tests had used a scripted provider only. Also Knowledge expert answers have an empty source `url`, which the client would have rejected.
+- Checked: `npm run lint` and tests in `services/inbox` (37 passing); `npm run dev:inbox` on the stub with the web app on real data (list and detail on screen); the web client's schemas against the live service for list, detail, process, review, autonomy and audit.
+- Not checked: the anthropic provider (no key); a live Knowledge call (it was not running); the Docker image.
